@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { project, compact = false } = Astro.props;
+const hasCaseStudy = !["tabflow", "signal-repairs"].includes(project.slug);
+const compactHref = hasCaseStudy ? `/work/${project.slug}` : project.repo;
 ---
 
 {compact ? (
@@ -19,38 +21,32 @@ const { project, compact = false } = Astro.props;
     </div>
     <p class="project-row-summary">{project.summary}</p>
     <span class="project-row-proof">{project.proof}</span>
-    <a href={project.repo ?? `/work/${project.slug}`} target={project.repo ? "_blank" : undefined} rel={project.repo ? "noreferrer" : undefined} aria-label={`View ${project.title}`}>
+    <a href={compactHref} target={!hasCaseStudy ? "_blank" : undefined} rel={!hasCaseStudy ? "noreferrer" : undefined} aria-label={`View ${project.title}`}>
       <span aria-hidden="true">↗</span>
     </a>
   </article>
 ) : (
-  <article class:list={["project-card", project.number === "01" && "project-card-primary"]}>
+  <article class="project-card">
     <a class="project-visual-link" href={`/work/${project.slug}`} aria-label={`Read ${project.title} case study`}>
       <ProjectPreview kind={project.preview} />
     </a>
     <div class="project-copy">
       <div class="project-kicker">
-        <span>{project.number}</span>
         <p>{project.eyebrow}</p>
-        <strong>{project.proof}</strong>
       </div>
       <div class="project-intro">
-        <h3>{project.title}</h3>
-        <p>{project.summary}</p>
+        <h3><a href={`/work/${project.slug}`}>{project.title}</a></h3>
+        <p>{project.shortSummary ?? project.summary}</p>
       </div>
-      <div class="project-contribution">
-        <span>My contribution</span>
-        <p>{project.contribution}</p>
-      </div>
+      {project.decision && <p class="project-decision"><span>Key decision</span>{project.decision}</p>}
+      <p class="project-proof">{project.proof}<span aria-hidden="true"> · </span>{project.status}</p>
       <div class="project-footer">
-        <ul aria-label={`${project.title} technologies`}>
-          {project.tags.map((tag) => <li>{tag}</li>)}
+        <ul aria-label={`${project.title} focus areas`}>
+          {(project.focus ?? project.tags).slice(0, 3).map((tag) => <li>{tag}</li>)}
         </ul>
         <div class="project-links">
           <a class="project-action project-action-primary" href={`/work/${project.slug}`}>Read case study <span aria-hidden="true">→</span></a>
           {project.demo && <a class="project-action" href={project.demo} target="_blank" rel="noreferrer">{project.demoLabel ?? "Live product"} <span aria-hidden="true">↗</span></a>}
-          {project.video && <a class="project-action" href={project.video} target="_blank" rel="noreferrer">Demo video <span aria-hidden="true">↗</span></a>}
-          {project.repo && <a class="project-action project-action-quiet" href={project.repo} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
         </div>
       </div>
     </div>

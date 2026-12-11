@@ -1,4 +1,4 @@
-export type PreviewKind = "crewverify" | "signal" | "lablens" | "tabflow" | "repairs";
+export type PreviewKind = "crewverify" | "signal" | "lablens" | "tabflow" | "repairs" | "documents" | "conversion";
 
 export type Shot = {
   /** Path without extension. A .webp and a .jpg of the same name must both exist. */
@@ -29,8 +29,8 @@ export const productShots: Partial<Record<PreviewKind, Shot>> = {
     src: "/images/work/ssc-trace",
     window: "Student Signal Copilot · Supervisor trace",
     badge: "Running build",
-    note: "Screenshot · the supervisor's eight-agent trace for a submitted signal",
-    alt: "Student Signal Copilot orchestration trace listing eight completed agents with routing reasons and timings",
+    note: "Screenshot · supervisor and specialist routing for a submitted signal",
+    alt: "Signal Copilot orchestration trace showing routing reasons and timings",
   },
   lablens: {
     src: "/images/work/lablens-socratic",

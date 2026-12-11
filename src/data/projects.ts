@@ -4,12 +4,15 @@ export type Project = {
   title: string;
   eyebrow: string;
   summary: string;
+  shortSummary?: string;
+  decision?: string;
+  focus?: string[];
   contribution: string;
   outcome: string;
   proof: string;
   status: string;
   tags: string[];
-  preview: "crewverify" | "signal" | "lablens" | "tabflow" | "repairs";
+  preview: "crewverify" | "signal" | "lablens" | "tabflow" | "repairs" | "documents" | "conversion";
   demo?: string;
   demoLabel?: string;
   video?: string;
@@ -19,9 +22,40 @@ export type Project = {
 
 export const featuredProjects: Project[] = [
   {
+    slug: "ai-document-platform",
+    number: "01",
+    title: "AI document platform",
+    eyebrow: "Deutsche Windtechnik · Enterprise AI",
+    summary: "Turn business requests and uploaded data into editable, on-brand PowerPoint and Word documents, with checks on every AI draft.",
+    decision: "Make editable files and fact checks part of the workflow, rather than ending at a generated answer.",
+    contribution: "I launched the document platform across four workflows and built brand and fact checks into draft generation.",
+    outcome: "Four document workflows backed by 78 tests. Internal data, prompts and interfaces are not published.",
+    proof: "4 workflows · 78 tests",
+    status: "Internal product",
+    tags: ["LLM APIs", "PowerPoint", "Word"],
+    focus: ["Workflow design", "AI quality", "Product delivery"],
+    preview: "documents",
+  },
+  {
+    slug: "jbs-conversion-strategy",
+    number: "03",
+    title: "Customer conversion strategy",
+    eyebrow: "JBS Swift · Columbia capstone",
+    summary: "Prioritize 2.5M+ store-only customers for digital activation with an interpretable score and a testable pilot recommendation.",
+    decision: "Choose a transparent model the CRM team can refresh and audit; measure incremental impact with a randomized holdout.",
+    contribution: "I built a five-factor conversion score, validated it out of time and recommended a 91,075-customer activation pilot.",
+    outcome: "The top score band converted at 6.41× the base rate in out-of-time validation. All eight pre-registered validation criteria passed.",
+    proof: "6.41× base conversion rate",
+    status: "Out-of-time validation",
+    tags: ["Python", "SQL", "DuckDB"],
+    focus: ["Customer strategy", "Experiment design", "Measurement"],
+    preview: "conversion",
+  },
+  {
     slug: "crewverify",
     number: "01",
     title: "CrewVerify",
+    shortSummary: "Turn photographed timesheets into structured records, flag exceptions with eight validation rules and route them for human approval.",
     eyebrow: "Multimodal operations · 2026",
     summary:
       "Reads a photographed construction timesheet with a vision model, then lets eight deterministic rules—not the model’s confidence—decide which rows a person has to look at.",
@@ -40,10 +74,13 @@ export const featuredProjects: Project[] = [
   {
     slug: "student-signal-copilot",
     number: "02",
-    title: "Student Signal Copilot",
+    title: "Signal Copilot",
+    shortSummary: "Turn a one-sentence field report into a grounded draft work order, with visible evidence and people in control of every real-world action.",
+    decision: "Use fast models for specialists, stronger reasoning only for synthesis, and rules where AI adds no value.",
+    focus: ["Agent workflows", "Cost trade-offs", "Human review"],
     eyebrow: "Multi-agent operations · NYC Tech Week",
     summary:
-      "Turns one sentence from a student into a grounded work order, shows the eight-step agent trace that produced it, then asks the original reporter whether the repair actually worked.",
+      "Turns a one-sentence field report into a draft work order using seven specialist agents under a supervisor, grounded in NYC school, violation and 311 data.",
     contribution:
       "I co-built the signal-to-verification workflow, the confidence ledger, specialist-agent orchestration and the auditable operator experience.",
     outcome:
@@ -59,6 +96,7 @@ export const featuredProjects: Project[] = [
     slug: "lablens",
     number: "03",
     title: "LabLens",
+    shortSummary: "Interactive physics, calculus and chemistry labs with an AI tutor that responds to misconceptions through guided questions.",
     eyebrow: "AI learning product · 2026",
     summary:
       "Interactive STEM mini-labs that classify what the learner actually misunderstands, then reply with the smallest useful Socratic question instead of the solution.",

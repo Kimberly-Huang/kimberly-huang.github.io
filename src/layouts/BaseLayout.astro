@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/portfolio.css";
 
 interface Props {
   title?: string;
@@ -7,12 +8,12 @@ interface Props {
 }
 
 const {
-  title = "Kimberly Huang — Applied AI & Data Engineer",
-  description = "Kimberly Huang builds human-in-the-loop AI products for operational work, combining multimodal AI, deterministic validation and production-minded interfaces.",
+  title = "Kimberly Huang — AI Product, Strategy & Analytics",
+  description = "Kimberly Huang: AI product management, hands-on AI delivery and product analytics. Selected work from Deutsche Windtechnik, NYC Tech Week and Columbia.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const socialImage = new URL("/og.jpg", Astro.site ?? Astro.url.origin);
+const socialImage = new URL("/og-product.png", Astro.site ?? Astro.url.origin);
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -20,7 +21,7 @@ const structuredData = {
   alternateName: "Qijing Huang",
   url: new URL("/", Astro.site ?? Astro.url.origin).toString(),
   image: new URL("/images/kimberly-portrait-1400.jpg", Astro.site ?? Astro.url.origin).toString(),
-  jobTitle: "Applied AI & Data Engineer",
+  description: "AI product, strategy and analytics portfolio. Exploring AI Product Manager and Technical Product Manager opportunities.",
   sameAs: [
     "https://www.linkedin.com/in/qijinghuang/",
     "https://github.com/Kimberly-Huang",
@@ -30,6 +31,8 @@ const structuredData = {
     { "@type": "CollegeOrUniversity", name: "University of Dundee" },
   ],
   knowsAbout: [
+    "AI product management",
+    "Product experimentation",
     "Applied artificial intelligence",
     "Data engineering",
     "Analytics engineering",
@@ -45,7 +48,7 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="theme-color" content="#f6f4ef" />
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
@@ -55,10 +58,10 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kimberly Huang — Applied AI & Data Engineer" />
+    <meta property="og:image:alt" content="Kimberly Huang — AI Product, Strategy & Analytics" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -143,9 +146,10 @@ const structuredData = {
       } else if (observedSections.length) {
         let activeFrame = 0;
         const updateActiveSection = () => {
-          const readingLine = window.scrollY + Math.min(window.innerHeight * 0.45, 420);
-          const activeSection = observedSections.reduce(
-            (current, section) => section.offsetTop <= readingLine ? section : current,
+          const readingLine = window.scrollY + 160;
+          const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+          const activeSection = atBottom ? observedSections[observedSections.length - 1] : observedSections.reduce(
+            (current, section) => section.getBoundingClientRect().top + window.scrollY <= readingLine ? section : current,
             observedSections[0],
           );
           setActiveSection(activeSection.id);

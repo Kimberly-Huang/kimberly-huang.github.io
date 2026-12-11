@@ -1,16 +1,15 @@
 import type { APIRoute } from "astro";
+import { featuredProjects } from "../data/projects";
 
 const routes = [
   "/",
-  "/work/crewverify",
-  "/work/student-signal-copilot",
-  "/work/lablens",
+  ...featuredProjects.map((project) => `/work/${project.slug}`),
 ];
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site ?? new URL("https://kimberly-huang.vercel.app");
   const urls = routes
-    .map((route) => `  <url>\n    <loc>${new URL(route, origin)}</loc>\n    <lastmod>2026-08-10</lastmod>\n  </url>`)
+    .map((route) => `  <url>\n    <loc>${new URL(route, origin)}</loc>\n    <lastmod>2026-12-10</lastmod>\n  </url>`)
     .join("\n");
 
   return new Response(

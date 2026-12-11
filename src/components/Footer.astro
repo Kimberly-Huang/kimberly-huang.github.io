@@ -4,22 +4,14 @@ import { site } from "../data/site";
 
 <footer class="site-footer" id="contact">
   <div class="footer-shell">
-    <div class="footer-primary">
-      <p class="section-label">04 / Contact</p>
-      <h2>Build the useful thing.<br /><em>Make the reasoning visible.</em></h2>
+    <h2>Get in touch</h2>
+    <p>I’m exploring full-time AI Product Manager, Technical Product Manager and product analytics opportunities. Let’s talk about the problem your team is working on.</p>
+    <a class="footer-email" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a>
+    <div class="footer-links">
+      <a href={site.resume} download="Kimberly_Huang_CV_2026.pdf">Download CV (PDF) ↓</a>
+      <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
-    <div class="footer-contact">
-      <p>Graduating in December 2026 and looking for full-time roles beginning in 2027 across applied AI, AI product and data engineering.</p>
-      <a class="footer-email" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a>
-      <div class="footer-links">
-        <a href={site.resume}>Résumé (PDF) ↓</a>
-        <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 {site.name}</span>
-      <span>New York · Applied AI · Product Engineering · Data</span>
-    </div>
+    <p class="footer-credit">© 2026 {site.name} · New York</p>
   </div>
 </footer>

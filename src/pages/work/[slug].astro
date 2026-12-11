@@ -47,6 +47,7 @@ const { project, study, nextProject } = Astro.props;
         <ProjectPreview kind={project.preview} />
       </div>
     </section>
+    {study.publicNote && <aside class="public-case-note">{study.publicNote}</aside>}
 
     <dl class="case-facts" aria-label="Project facts">
       {study.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
@@ -60,19 +61,19 @@ const { project, study, nextProject } = Astro.props;
     <section class="case-evidence" aria-labelledby="evidence-title">
       <div class="case-section-heading">
         <p class="section-label">Evidence</p>
-        <div><h2 id="evidence-title">What exists in the current build.</h2><p>These numbers describe tested product scope—not production impact.</p></div>
+        <div><h2 id="evidence-title">{study.evidenceTitle ?? "Scope and evidence"}</h2><p>{study.evidenceNote ?? "These figures describe the build and its recognition, not measured production impact."}</p></div>
       </div>
       <div class="case-metrics" aria-label="Current build scope">
         {study.metrics.map((metric) => <div><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
       </div>
     </section>
 
-    <section class="case-shots" aria-labelledby="shots-title">
+    {study.gallery.length > 0 && <section class="case-shots" aria-labelledby="shots-title">
       <div class="case-section-heading">
         <p class="section-label">Inside the build</p>
         <div>
-          <h2 id="shots-title">Screenshots of the running product.</h2>
-          <p>Captured from the application itself—no mockups, no rendered concepts.</p>
+          <h2 id="shots-title">Inside the product</h2>
+          <p>Screenshots captured from the application.</p>
         </div>
       </div>
       <div class="case-gallery">
@@ -86,12 +87,12 @@ const { project, study, nextProject } = Astro.props;
           </figure>
         ))}
       </div>
-    </section>
+    </section>}
 
     <section class="case-process" aria-labelledby="process-title">
       <div class="case-section-heading">
         <p class="section-label">System workflow</p>
-        <div><h2 id="process-title">From input to accountable action.</h2><p>The interface keeps model work, deterministic checks and human responsibility distinct.</p></div>
+        <div><h2 id="process-title">Explore the workflow</h2><p>Select a stage to see the decision and supporting evidence.</p></div>
       </div>
       <CaseStudyFlow slug={study.slug} steps={study.flow} />
     </section>
@@ -106,8 +107,8 @@ const { project, study, nextProject } = Astro.props;
     </div>
 
     <aside class="case-limitation" aria-labelledby="limitation-title">
-      <p class="section-label">Honest limitation</p>
-      <h2 id="limitation-title">What this project does not prove—yet.</h2>
+      <p class="section-label">Scope &amp; limitations</p>
+      <h2 id="limitation-title">What the evidence does not establish</h2>
       <p>{study.limitation}</p>
     </aside>
 
