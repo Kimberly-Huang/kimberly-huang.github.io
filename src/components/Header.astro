@@ -1,19 +1,12 @@
 ---
-import { site } from "../data/site";
-const links = [["work","Case studies"],["experience","Experience"],["projects","Projects"],["education","Education"],["contact","Contact"]];
+import {site} from '../data/site';
 ---
-<header class="profile">
-  <a href="/" class="identity" aria-label="Kimberly Huang home">
-    <img src="/images/kimberly-avatar-256.jpg" width="256" height="256" alt="" fetchpriority="high"/>
-    <span><strong>{site.name}</strong><span>AI product &amp; analytics</span></span>
+<header class="mast">
+  <a class="mark" aria-label="Kimberly Huang home" href="/">
+    <svg viewBox="0 0 48 48" width="35" height="35" aria-hidden="true">
+      {Array.from({length:9},(_,i)=><ellipse cx="24" cy="12" rx="4.3" ry="11.6" transform={'rotate('+i*40+' 24 24)'}/>)}
+    </svg>
+    <span>{Astro.url.pathname==='/' ? 'New York, NY' : site.name}</span>
   </a>
-  <p class="availability">New York · Columbia University<br />Seeking full-time AI PM roles.</p>
-  <div class="actions"><a class="primary" href={site.resume} download>Download CV <span aria-hidden="true">↓</span></a>
-    <a href={'mailto:'+site.email}>Email <span aria-hidden="true">↗</span></a>
-  </div>
-  <nav aria-label="Primary navigation">
-    {links.map(([id,name])=><a href={'/#'+id} data-nav={id}>{name}</a>)}
-  </nav>
-  <div class="progress" aria-hidden="true"><span data-scroll-progress></span></div>
-  <div class="social"><a href={site.linkedin}>LinkedIn ↗</a><a href={site.github}>GitHub ↗</a></div>
+  <nav aria-label="Main"><a href="/#work" data-nav="work">Work</a><a href="/#projects" data-nav="projects">Lab</a><a href="/#about" data-nav="about">About</a><a href="#contact" data-nav="contact">Contact ↗</a></nav>
 </header>

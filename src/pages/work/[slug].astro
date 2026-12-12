@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import Example from "../../components/Example.astro";
+import Workspace from "../../components/Workspace.astro";
 import CaseStudyFlow from "../../components/CaseStudyFlow.astro";
 import { stories } from "../../data/stories";
 import { featuredProjects } from "../../data/projects";
@@ -26,15 +26,13 @@ const study = caseStudies[slug];
       <p class="eyebrow">{story.company} / {story.category}</p>
       <h1>{story.title}</h1>
       <p class="role">{story.role}</p>
-      <p class="lead">{story.problem}</p>
-      <p>{story.contribution}</p>
-      <p class="result">{story.result}</p>
-      <section class="try">
-        <div><h2>{story.demo}</h2>
-          <p>{index === 0 ? "The draft says 148. The source says 128. Correct the draft and see what changes on the slide." : index === 1 ? "Put yourself in the student’s shoes. The maintenance team says the job is done. What do you see?" : "Change the offer group’s purchase rate. See what happens when it falls below the group that got no offer."}</p>
-          <p class="note">{story.note}</p>
-        </div>
-        <Example story={story}/>
+      <p class="lead">{story.contribution}</p><p>{story.result}</p>
+      <div class="social"><a class="primary" href="#demo">Open demo ↓</a><a href="#story">Read the story ↓</a></div>
+      <Workspace story={story}/>
+      <section class="decision" id="story">
+        <p class="eyebrow">Project notes</p>
+        <h2>{["From a chat response to a usable file","A report is not a diagnosis","Prediction is not persuasion"][index]}</h2>
+        <p>{story.problem}</p><p class="result">{story.contribution}</p>
       </section>
       {story.decisions.map(([title,text])=><section class="decision"><h2>{title}</h2><p>{text}</p></section>)}
       <section class="decision"><h2>{index === 2 ? "What the score predicted" : "What we tested and delivered"}</h2><p>{story.evidence}</p>

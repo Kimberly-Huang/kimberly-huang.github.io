@@ -1,0 +1,56 @@
+---
+const {index} = Astro.props;
+const dots = Array.from({length:580},(_,i)=>{
+  const a = i*2.39996, r = Math.sqrt(i/580);
+  const x = Math.cos(a)*r*145, y = Math.sin(a)*r*100;
+  return {x:205+x+y*.36,y:150+y-x*.2,r:1.9+(i%5)*.25,selected:x+y*.75>35};
+});
+---
+<svg viewBox="0 0 400 300" aria-hidden="true" class="cover" xmlns="http://www.w3.org/2000/svg">
+  {index===0 && <>
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6ea6d1"/><stop offset=".78" stop-color="#e2eff4"/></linearGradient>
+      <g id="turbine">
+        <path d="M-2 0L-5 161H6L2 0" fill="#fcfcf4"/><path d="M1 0L2 161H6L2 0" fill="#91a9bc"/>
+        {[0,120,240].map(a=><g transform={'rotate('+(a+17)+')'}><path d="M-1 0L-4 -23Q-3 -62 0 -93Q4 -81 3 -27L1 0" fill="#fffef3"/><path d="M0 -93L-1 -20L1 0L3 -26Q4 -81 0 -93" fill="#cedde5"/></g>)}
+        <circle r="5" fill="white"/><circle r="2" fill="#839bb1"/>
+      </g>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H400V300H0Z"/>
+    <circle cx="94" cy="108" r="37" fill="#fff4ce"/>
+    <path d="M0 191Q78 159 140 191T300 178T420 176V300H0" fill="#91adb9"/>
+    <path d="M0 193Q94 207 191 184T420 195V300H0" fill="#668d94"/>
+    <use href="#turbine" transform="translate(70 158) scale(.37)"/>
+    <use href="#turbine" transform="translate(151 132) scale(.6)"/>
+    <use href="#turbine" transform="translate(355 147) scale(.53)"/>
+    <use href="#turbine" transform="translate(259 102) scale(1.08)"/>
+    <path d="M0 211Q89 181 210 217T400 207V300H0" fill="#abc593"/>
+    <path d="M0 244Q118 271 213 235T400 213V300H0" fill="#517e70"/>
+    <path d="M0 230Q133 214 268 273T410 270V300H0" fill="#244f52"/>
+    {Array.from({length:17},(_,i)=><path d={'M-5 '+(231+i*6)+' Q136 '+(215+i*3)+' 286 '+(284+i*2)} stroke="#8cb1a0" stroke-width=".7" fill="none"/>)}
+  </>}
+  {index===1 && <>
+    <path fill="#153f3b" d="M0 0H400V300H0Z"/>
+    <g transform="translate(200 152) scale(1 .52) rotate(45)" stroke="#9cdbbf" stroke-width="1" fill="none">
+      {Array.from({length:25},(_,i)=><path opacity=".18" d={'M-410 '+(i*32-384)+'h820M'+(i*32-384)+' -410v820'}/>)}
+    </g>
+    {[[145,134,1],[252,141,.8],[200,193,1.12]].map(([x,y,k])=><g transform={'translate('+x+' '+y+') scale('+k+')'} stroke="#bee4cd" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-105 -20L36 -90L104 -56L-37 14Z" fill="#95c9ad"/>
+      <path d="M-96 -20L36 -85L95 -56L-37 9Z" fill="#427462"/>
+      <path d="M-105 -20L-37 14V72L-105 38Z" fill="#649c83"/>
+      <path d="M-37 14L104 -56V2L-37 72Z" fill="#245344"/>
+      {Array.from({length:10},(_,i)=><path transform={'translate('+(i*13.4)+' '+(-i*6.65)+')'} d="M-30 22l9 -4.5v13l-9 4.5ZM-30 44l9 -4.5v13l-9 4.5Z" fill="#9ad0af" stroke="none"/>)}
+      <path d="M-76 1L-52 13V57L-76 45Z" fill="#193f37"/>
+    </g>)}
+    <g transform="translate(236 184)" fill="none" stroke="#f3e589"><circle r="18"/><circle r="27" opacity=".6"/><path d="M0 -18V-93H65"/><circle cy="-93" cx="65" r="3" fill="#f3e589"/><circle r="7" fill="#fff3ab"/></g>
+  </>}
+  {index===2 && <>
+    <rect width="400" height="300" fill="#f1d2b4"/>
+    <g fill="none" stroke="#9f522e" stroke-width=".7" opacity=".55">
+      {[1,1.13,1.26].map(scale=><ellipse cx="205" cy="150" rx={149*scale} ry={103*scale} transform="rotate(-13 205 150)"/>)}
+    </g>
+    {dots.map(d=><circle cx={d.x} cy={d.y} r={d.r} fill={d.selected?'#b53912':'#854631'} opacity={d.selected?1:.56}/>)}
+    <path d="M225 38L310 261" stroke="#fff3dc" stroke-width="2" stroke-dasharray="4 4"/>
+    <g fill="none" stroke="#872c14" stroke-width="1.4"><circle cx="290" cy="126" r="35"/><path d="M312 98l28 -36h22"/></g>
+  </>}
+</svg>

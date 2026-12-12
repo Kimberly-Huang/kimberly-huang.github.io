@@ -3,7 +3,7 @@ export const stories = [
     slug: "ai-document-platform",
     company: "Deutsche Windtechnik",
     category: "Enterprise AI",
-    title: "An AI editor for Office documents",
+    title: "Document Studio",
     problem: "Staff needed a deck or letter they could keep editing. A chat response still left them copying numbers, fixing layouts and rebuilding charts.",
     contribution: "I built an internal tool that drafts content with AI, checks it against source files and renders it in approved Office templates.",
     result: "I shipped four workflows for an internal pilot, backed by 78 automated tests.",
@@ -15,8 +15,8 @@ export const stories = [
     ],
     evidence: "The four outputs were presentations, approval documents, letters and workshop photo decks. The tests covered source extraction, chart values, layout, Word formatting, photo grouping and access controls.",
     next: "I’d compare time to an accepted file against the existing template process, then review corrections separately for factual errors and formatting issues.",
-    demo: "Try a source check",
-    note: "Illustrative portfolio example with fictional figures. No internal documents or interfaces are shown."
+    demo: "Build a field report",
+    note: "Reconstructed with fictional service logs. Drafts use local templates, not the internal AI service."
   },
   {
     slug: "student-signal-copilot",
@@ -34,14 +34,14 @@ export const stories = [
     ],
     evidence: "We demonstrated a dashboard, a trace of agent decisions and a working feedback loop. The asset connection was read-only, so the prototype kept changes in memory. Its original “Verified” label meant directly reported, not independently confirmed.",
     next: "I’d compare drafts with and without claim labels, tracking unsupported diagnoses that reviewers accept, review time and cost per usable draft.",
-    demo: "Follow a sample report",
-    note: "Interactive reconstruction with fictional reports. The example uses “Reported” for first-hand observations. No live tickets are created."
+    demo: "Manage a work order",
+    note: "Fictional school and service history. Local matching and draft rules stand in for the live agents. Nothing is dispatched."
   },
   {
     slug: "jbs-conversion-strategy",
     company: "JBS Swift",
     category: "Columbia capstone",
-    title: "Who should get the first offer?",
+    title: "Customer Activation Lab",
     problem: "A retailer had more than 2.5 million store-only customers. The CRM team needed a way to prioritize outreach and find out whether an offer changed behavior.",
     contribution: "I helped build and validate a five-factor score, checked the metric definitions and turned our team’s findings into an interactive decision dashboard.",
     result: "The highest-priority segment converted at 6.41× the base rate the following month. We proposed a randomized pilot.",
@@ -53,8 +53,8 @@ export const stories = [
     ],
     evidence: "We scored customers using one month’s information and checked purchases the next month. All eight pre-set checks passed. The 6.41× ratio describes the highest-priority segment, not the effect of a campaign or the entire proposed pilot.",
     next: "We recommended a 91,075-customer pilot across two priority groups. Randomly withholding the offer from part of that audience would let us estimate additional purchases while monitoring margin and complaints.",
-    demo: "Try a controlled experiment",
-    note: "This calculator uses invented rates and equal-sized groups. It demonstrates the proposed measurement method, not a campaign result."
+    demo: "Plan an activation pilot",
+    note: "Synthetic customer history and illustrative weights. Simulated outcomes are separate from the capstone findings."
   }
 ] as const;
 export type Story = typeof stories[number];
