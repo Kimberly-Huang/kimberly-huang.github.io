@@ -5,11 +5,6 @@ import Footer from "../components/Footer.astro";
 import Cover from "../components/Cover.astro";
 import { stories } from "../data/stories";
 import { site } from "../data/site";
-const descriptions = [
-  'Turn service records into a PowerPoint deck, check the numbers and export a file you can edit.',
-  'Trace a student report through the evidence, the work order and the return visit.',
-  'Rank a retail audience, design a holdout and see whether the offer paid for itself.'
-];
 const labs = [
   ["Hurricane Wind Lab","Run a forecast on a historical storm. Reveal the next day’s wind speed and see where the model missed.","https://hurricane-wind-lab.vercel.app/","Run forecast ↗"],
   ["LabLens","Try an interactive science lab with a tutor that asks about your reasoning.","/work/lablens","Explore →"],
@@ -24,7 +19,7 @@ const labs = [
     <section class="hero">
       <div>
         <h1>Kimberly <em>Huang</em></h1>
-        <p>I build tools for working with data and AI, from an editor for wind farm reports to a copilot for school maintenance teams.</p>
+        <p>I build AI and data tools that let people check the evidence behind a decision, from a school repair to a retail offer.</p>
         <div class="social"><a href="#about">More about me ↓</a><a href={site.github}>GitHub ↗</a><a href={site.linkedin}>LinkedIn ↗</a></div>
       </div>
       <figure class="portrait">
@@ -33,13 +28,13 @@ const labs = [
       </figure>
     </section>
     <section id="work" class="block">
-      <div class="sectionline"><h2>Selected work</h2><span>Interactive studies &nbsp; / &nbsp; 2026</span></div>
+      <div class="sectionline"><h2>Selected work</h2><span>Interactive projects &nbsp; / &nbsp; 2026</span></div>
       <div class="gallery">{stories.map((story,i)=><article>
         <a class="art" href={'/work/'+story.slug+'#demo'} aria-label={'Open '+story.title+' demo'}><Cover index={i}/><span aria-hidden="true">↗</span></a>
         <p class="caption">{story.company} · {story.category}</p>
-        <h3><a href={'/work/'+story.slug}>{story.title}</a></h3>
-        <p>{descriptions[i]}</p>
-        <div class="social"><a href={'/work/'+story.slug+'#demo'}>Try demo →</a><a href={'/work/'+story.slug+'#story'}>Read story</a></div>
+        <h3><a href={'/work/'+story.slug+'#demo'}>{story.title}</a></h3>
+        <p>{story.card}</p>
+        <div class="social"><a href={'/work/'+story.slug+'#demo'} aria-label={`Try ${story.title} demo`}>Try demo →</a><a href={'/work/'+story.slug+'#story'} aria-label={'Read the '+story.title+' story'}>Read story</a></div>
       </article>)}</div>
     </section>
     <section class="block split" id="projects">

@@ -21,18 +21,27 @@ const study = caseStudies[slug];
 <BaseLayout title={(story?.title ?? project?.title)+' — Kimberly Huang'} description={story?.contribution ?? project?.summary}>
   <Header />
   <main id="main" class="case">
-    <a href={story ? '/#work':'/#projects'} class="back">← {story ? 'Case studies' : 'Projects'}</a>
     {story && <>
-      <p class="eyebrow">{story.company} / {story.category}</p>
-      <h1>{story.title}</h1>
-      <p class="role">{story.role}</p>
-      <p class="lead">{story.contribution}</p><p>{story.result}</p>
-      <div class="social"><a class="primary" href="#demo">Open demo ↓</a><a href="#story">Read the story ↓</a></div>
-      <Workspace story={story}/>
+      <div class="project" id="demo">
+        <div class="project-intro">
+          <div>
+            <a href="/#work" class="back">← All work</a>
+            <h1>{story.title}</h1>
+            <p>{story.company} · {story.category}</p>
+            <p class="byline">Kimberly Huang · {story.role}</p>
+          </div>
+          <div>
+            <p class="purpose">{story.purpose}</p>
+            <p>{story.ownership}</p>
+            <p class="outcome">{story.outcome}</p>
+          </div>
+        </div>
+        <Workspace story={story}/>
+      </div>
       <section class="decision" id="story">
         <p class="eyebrow">Project notes</p>
         <h2>{["From a chat response to a usable file","A report is not a diagnosis","Prediction is not persuasion"][index]}</h2>
-        <p>{story.problem}</p><p class="result">{story.contribution}</p>
+        <p>{story.problem}</p><p>{story.contribution}</p><p class="result">{story.result}</p>
       </section>
       {story.decisions.map(([title,text])=><section class="decision"><h2>{title}</h2><p>{text}</p></section>)}
       <section class="decision"><h2>{index === 2 ? "What the score predicted" : "What we tested and delivered"}</h2><p>{story.evidence}</p>
@@ -50,6 +59,7 @@ const study = caseStudies[slug];
       <a class="next" href={'/work/'+next.slug}><small>Next case study</small>{next.title} →</a>
     </>}
     {project && study && <>
+      <a href="/#projects" class="back">← Projects</a>
       <p class="eyebrow">{project.eyebrow}</p><h1>{project.title}</h1>
       <p class="lead">{study.context}</p><p>{study.role}</p>
       <div class="social">{slug==='crewverify' ? <a class="primary" href="#walkthrough">View walkthrough ↓</a> : <a class="primary" href={project.demo}>Open prototype ↗</a>}<a href={project.repo}>Source ↗</a>{project.video && <a href={project.video}>Video ↗</a>}</div>

@@ -5,71 +5,118 @@ export function documents(show: Show) {
     title = "September service review",
     audience = "Operations",
     note = "",
-    draft = 0;
+    draft = 0,
+    previous = true;
   const total = () => values.reduce((a, b) => a + b, 0);
-  const peak = () => sites[values.indexOf(Math.max(...values))];
+  function summarize(rows: number[], audience: string) {
+    const max = Math.max(...rows);
+    const count = rows.filter((v) => v === max).length;
+    if (count > 1)
+      return `${count} sites tied for the most visits at ${max} each.`;
+    const peak = sites[rows.indexOf(max)];
+    return audience === "Leadership"
+      ? `${peak} accounted for ${Math.round((max * 100) / rows.reduce((a, b) => a + b))}% of completed visits.`
+      : `${peak} had the most visits (${max}). Check staffing there before the next service cycle.`;
+  }
+  const summary = () => summarize(values, audience);
   function sources() {
     const form = show(
       0,
-      `<h3>Prepare the brief</h3><p>Create an editable two-slide update from a field team’s service log.</p>
-    <label>Report title<input required maxlength="45" pattern=".*\\S.*" value="${esc(title)}" name="title"></label>
-    <label>Audience<select name="audience"><option>Operations</option><option>Leadership</option></select></label>
-    <label>Action note (optional)<input maxlength="90" name="note" value="${esc(note)}" placeholder="Review staffing for the next service cycle"></label>`,
-      `<div class="panelhead">service_log.csv <small>4 rows</small></div>
-    <p>Edit the completed visits below or use the sample values.</p>
-    ${sites.map((site, i) => `<label class="rowfield">${site}<input type="number" required min="1" max="500" name="site${i}" value="${values[i]}"></label>`).join("")}
-    <div class="panelhead">Total visits <strong data-total>${total()}</strong></div>`,
-      "Generate draft →",
+      `<h3>Service log</h3><p>Change a site’s visit count to see how the slides update.</p>
+      ${sites.map((site, i) => `<label class="rowfield">${site}<input type="number" required min="1" max="500" name="site${i}" value="${values[i]}"></label>`).join("")}
+      <output class="live-result" data-live></output><label>Audience<select name="audience"><option>Operations</option><option>Leadership</option></select></label>
+      <details><summary>Report title &amp; next action</summary>
+      <label>Report title<input required maxlength="45" pattern=".*\\S.*" value="${esc(title)}" name="title"></label>
+      <label>Action note (optional)<input maxlength="90" name="note" value="${esc(note)}" placeholder="Review staffing for the next service cycle"></label></details>`,
+      `<div class="panelhead">Preview from service log <small>2 slides</small></div>
+      <div class="slidecard"><small>01 / SUMMARY</small><h3 data-title></h3><strong class="stat" data-total></strong><p data-summary></p></div>
+      <div class="slidecard"><small>02 / VISITS BY SITE</small><div class="report-chart"></div></div>`,
+      "Review draft →",
       (data) => {
+        const rows = sites.map((_, i) => Number(data.get("site" + i)));
+        const changed = values.some((v, i) => v !== rows[i]);
         title = String(data.get("title")).trim();
         audience = String(data.get("audience"));
         note = String(data.get("note")).trim();
-        values = sites.map((_, i) => Number(data.get("site" + i)));
-        draft = total() + 12;
+        values = rows;
+        if (!draft || changed) draft = previous ? 152 : total();
         review();
       },
     );
-    form.querySelector("select")!.value = audience;
-    form.oninput = () => {
-      form.querySelector("[data-total]")!.textContent = String(
-        [
-          ...form.querySelectorAll<HTMLInputElement>("input[type=number]"),
-        ].reduce((n, x) => n + (x.valueAsNumber || 0), 0),
-      );
+    const select = form.querySelector("select")!;
+    select.value = audience;
+    const titleField = form.querySelector<HTMLInputElement>("[name=title]")!;
+    titleField.oninvalid = () => {
+      form.querySelector("details")!.open = true;
     };
+    const render = () => {
+      const fields = Array.from(
+        form.querySelectorAll<HTMLInputElement>("input[type=number]"),
+      );
+      const rows = fields.map((n) => n.valueAsNumber);
+      const ok = fields.every((n) => n.validity.valid);
+      form.querySelector("[data-live]")!.textContent = ok
+        ? `Source total: ${rows.reduce((a, b) => a + b)} visits · Previous report: 152`
+        : "Enter 1 to 500 visits per site.";
+      form.querySelector("[data-title]")!.textContent = titleField.value;
+      form.querySelector("[data-total]")!.textContent = ok
+        ? rows.reduce((a, b) => a + b) + " visits"
+        : "—";
+      form.querySelector("[data-summary]")!.textContent = ok
+        ? summarize(rows, select.value)
+        : "Enter 1 to 500 visits per site.";
+      form.querySelector(".report-chart")!.innerHTML = ok
+        ? bars(sites, rows)
+        : "";
+    };
+    form.oninput = render;
+    render();
   }
-  const summary = () =>
-    audience === "Leadership"
-      ? `${peak()} accounted for ${Math.round((Math.max(...values) * 100) / total())}% of completed visits.`
-      : `${peak()} recorded the most visits (${Math.max(...values)}). Review the site breakdown before scheduling the next cycle.`;
   const action = () =>
     note || "Review staffing with site leads before the next service cycle.";
   function review() {
     const form = show(
       1,
-      `<h3>Check the draft</h3><p>This sample deliberately includes a stale total. Compare it with the four source rows before approving the chart.</p>
+      `<h3>Check the draft against the log</h3><p>The template carries over last month’s total of 152. Only a total that matches the current log can be exported.</p>
     <label>Draft total<input name="draft" type="number" min="1" max="2500" required value="${draft}"></label>
-    <p class="notice" data-check aria-live="polite"></p><button type="button" data-fix>Use source total</button>
+    <p class="notice" data-check aria-live="polite"></p><button type="button" data-fix>Replace with ${total()} visits</button>
     <label>Next action<input required pattern=".*\\S.*" maxlength="90" name="action" value="${esc(action())}"></label>`,
       `<div class="panelhead">${esc(title)}<small>Draft</small></div>
-    <strong class="stat" data-preview>${draft}</strong><p>completed visits · ${audience}</p>
+    <strong class="stat" data-preview>${draft}</strong><p>visits in draft · ${audience}</p><div class="panelhead">Source: service_log.csv <strong>${total()} visits</strong></div>
     ${bars(sites, values)}<p>${summary()}</p>`,
       "Approve & preview →",
       (data) => {
         if (Number(data.get("draft")) !== total()) return;
         draft = total();
+        previous = false;
         note = String(data.get("action")).trim();
         preview();
       },
-      sources,
+      () => {
+        note = form.querySelector<HTMLInputElement>("[name=action]")!.value;
+        draft = Number(
+          form.querySelector<HTMLInputElement>("[name=draft]")!.value,
+        );
+        sources();
+      },
     );
     const input = form.querySelector<HTMLInputElement>('[name="draft"]')!;
     const check = () => {
       const ok = input.valueAsNumber === total();
       form.querySelector("[data-preview]")!.textContent = input.value || "—";
+      form
+        .querySelector("[data-check]")!
+        .setAttribute("data-error", String(!ok));
+      const fix = form.querySelector<HTMLButtonElement>("[data-fix]")!;
+      fix.disabled = ok;
+      fix.textContent = ok
+        ? "✓ Source total applied"
+        : `Replace with ${total()} visits`;
       form.querySelector("[data-check]")!.textContent = ok
-        ? "Matched · All four rows reconcile."
-        : `Source total: ${total()}. Resolve the mismatch to continue.`;
+        ? "The draft matches all four source rows."
+        : input.validity.valid
+          ? `The draft is off by ${Math.abs(input.valueAsNumber - total())} visits. The four sites add up to ${total()}.`
+          : "Enter the total from the service log.";
       form.querySelector<HTMLButtonElement>('[type="submit"]')!.disabled = !ok;
     };
     form.querySelector<HTMLButtonElement>("[data-fix]")!.onclick = () => {
@@ -82,7 +129,7 @@ export function documents(show: Show) {
   function preview() {
     const form = show(
       2,
-      `<h3>Ready for handoff</h3><p>The deck includes editable text, a PowerPoint chart and its underlying worksheet.</p>
+      `<h3>Your PowerPoint is ready</h3><p>Open the file in PowerPoint and choose Edit Data on the chart. The four source values travel with the slides.</p>
     <div class="notice">✓ Total matches source<br>✓ Four sites included<br>✓ ${audience} brief</div>
     <p>Source: service_log.csv · Synthetic records</p>`,
       `<div class="slidecard"><small>01 / SUMMARY</small><h3>${esc(title)}</h3><strong class="stat">${total()} visits</strong><p>${summary()}</p></div><div class="slidecard"><small>02 / BY SITE</small>${bars(sites, values)}<p>${esc(note)}</p></div>`,

@@ -41,6 +41,10 @@ export function activation(show: Show) {
     size = 1000,
     control = 25,
     offer = 5;
+  const presets = [
+    { name: "Recent shoppers", values: [30, 25, 10, 25, 10] },
+    { name: "Discount seekers", values: [10, 10, 5, 15, 60] },
+  ];
   const rank = () => {
     const total = weights.reduce((a, b) => a + b);
     rows.forEach(
@@ -49,30 +53,58 @@ export function activation(show: Show) {
     rows.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
     return rows.slice(0, size);
   };
+  const original = new Set(rank().map((r) => r.id));
   function top() {
     const list = rank();
-    return `<div class="panelhead">Contact list <small>Top ${size / 50}%</small></div>
-    <strong class="stat">${size.toLocaleString("en-US")} customers</strong><p>Lowest included score: ${list[size - 1].score.toFixed(2)} / 100</p>
-    <p>Inspect a customer’s five inputs:</p>${list
+    const selected = rate(list);
+    const additions = list.filter((r) => !original.has(r.id)).length;
+    return `<div class="panelhead">First online orders <small>Historical sample</small></div>
+    <strong class="stat">${pct(selected)}</strong><p>${Math.round(selected * size)} of the ${size.toLocaleString("en-US")} selected shoppers bought online.</p>
+    <div class="compare">${bars(["All 5,000 shoppers", "Your shortlist"], [Number((base * 100).toFixed(2)), Number((selected * 100).toFixed(2))], "%")}</div>
+    <p class="notice">${additions ? `${additions} shoppers weren’t in the original 1,000. ` : ""}Compare purchase rates before deciding whether to test an offer.</p>
+    <details><summary>See top scores and inputs</summary><p>Cutoff: ${list[size - 1].score.toFixed(2)} / 100. Higher scores rank first.</p>${list
       .slice(0, 4)
       .map(
         (r) =>
           `<details><summary>${r.id}<span>${r.score.toFixed(2)}</span></summary>${bars(factors, r.x)}</details>`,
       )
-      .join("")}`;
+      .join("")}</details>`;
   }
   function audience() {
     const form = show(
       0,
-      `<h3>Rank 5,000 shoppers</h3><p>Choose how much each signal matters. Inputs run from 0 to 100. Weights are normalized automatically.</p>
+      `<h3>Who should get the offer?</h3><p>You have 5,000 in-store shoppers. Compare two ways to pick a shortlist using past shopping habits.</p>
+      <div class="scenario">${presets.map(({ name }) => `<button type="button" aria-pressed="false">${name}</button>`).join("")}</div>
+      <p class="comparison" data-strategy></p><output data-rate class="live-result"></output>
+      <label>Shortlist size<select name="size"><option>500</option><option>1000</option><option>2000</option></select></label>
+      <details><summary>Adjust the five scoring weights</summary><p>Each input runs from 0 to 100. We divide the weighted sum by the total weight.</p>
       ${factors.map((label, i) => `<label class="rowfield">${label}<input name="w${i}" type="number" required min="0" max="100" value="${weights[i]}"></label>`).join("")}
-      <label>Contact limit<select name="size"><option>500</option><option>1000</option><option>2000</option></select></label>`,
+      </details>`,
       top(),
-      "Validate ranking →",
+      "Check the ranking →",
       validate,
     );
     form.querySelector("select")!.value = String(size);
-    form.oninput = () => {
+    const buttons =
+      form.querySelectorAll<HTMLButtonElement>(".scenario button");
+    function explain() {
+      form.querySelector("[data-rate]")!.textContent =
+        `Next-month purchase rate: ${pct(rate(rows.slice(0, size)))} without a discount`;
+      const index = presets.findIndex((p) =>
+        p.values.every((v, i) => v === weights[i]),
+      );
+      buttons.forEach((button, i) =>
+        button.setAttribute("aria-pressed", String(i === index)),
+      );
+      form.querySelector("[data-strategy]")!.textContent =
+        [
+          "Prioritize recent, frequent visits and online engagement.",
+          "Give the most weight to a shopper’s history of using offers.",
+        ][index] ??
+        "Custom weights. Compare your shortlist with the full group.";
+    }
+    explain();
+    const update = () => {
       const inputs = Array.from(form.querySelectorAll("input")),
         next = inputs.map((n) => n.valueAsNumber);
       const valid =
@@ -81,11 +113,28 @@ export function activation(show: Show) {
       if (valid) {
         weights = next;
         size = Number(form.querySelector("select")!.value);
+      } else {
+        form.querySelector("[data-rate]")!.textContent =
+          "Use at least one positive weight.";
+        buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
       }
       form.querySelector(".preview")!.innerHTML = valid
         ? top()
         : "Use weights between 0 and 100 with at least one positive value.";
+      if (valid) explain();
     };
+    form.oninput = update;
+    buttons.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          form
+            .querySelectorAll("input")
+            .forEach(
+              (input, j) => (input.value = String(presets[i].values[j])),
+            );
+          update();
+        }),
+    );
   }
   function validate() {
     const selected = rate(rows.slice(0, size));
@@ -94,10 +143,10 @@ export function activation(show: Show) {
     );
     show(
       1,
-      `<h3>Check the next month</h3><p>Using a historical sample, compare online purchases after the scoring date. No offers were sent.</p>
+      `<h3>Does the score separate likely buyers?</h3><p>We ranked shoppers using one month of data, then checked first online orders the next month.</p>
       <strong class="stat">${(selected / base).toFixed(2)}× baseline</strong>
       <p>Top ${size}: ${pct(selected)} · All shoppers: ${pct(base)}</p>
-      <div class="notice">This measures prediction. Would these shoppers have purchased anyway? Test with a control group.</div>`,
+      <div class="notice">A strong ranking can still waste money if we discount orders people would place anyway. Keep a group without an offer to test this.</div>`,
       `<div class="panelhead">Online conversion <small>1,000 per band</small></div><p>Five equally sized groups, ranked by score.</p>${bars(["Highest", "Second", "Middle", "Fourth", "Lowest"], bands, "%")}`,
       "Design the pilot →",
       pilot,
@@ -114,7 +163,7 @@ export function activation(show: Show) {
       2,
       `<h3>Test a welcome offer</h3><p>Randomly withhold the offer from part of the audience. Compare orders and margin per eligible customer.</p>
       <label>Discount per purchase<select name="offer">${[3, 5, 10].map((n) => `<option value="${n}">$${n}</option>`).join("")}</select></label>
-      <label>Control share<select name="control">${[10, 25, 50].map((n) => `<option value="${n}">${n}%</option>`).join("")}</select></label>`,
+      <label>Share receiving no discount<select name="control">${[10, 25, 50].map((n) => `<option value="${n}">${n}%</option>`).join("")}</select></label>`,
       split(),
       "Run simulation →",
       results,
@@ -157,12 +206,12 @@ export function activation(show: Show) {
     const money = (n: number) => (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
     const form = show(
       3,
-      `<h3>Read the experiment</h3><p>Estimated margin difference per targeted customer</p>
+      `<h3>Did the discount pay off?</h3><p>Difference in margin per shopper, after discounts</p>
       <strong class="stat">${money(delta)}</strong><p>Offer: ${money(ra * (18 - offer))} · Control: ${money(rb * 18)}</p>
-      <div class="notice">${delta > 0 ? "Positive in this sample. Check uncertainty and repeat before expanding." : "No margin gain in this sample. Try a smaller incentive or change the audience."} These are simulated purchases, not observed campaign results.</div>`,
+      <div class="notice">${delta > 0 ? "The offer earned more per shopper in this sample. Repeat the test before expanding." : "The offer didn’t improve margin in this sample. Revisit the audience or discount before expanding."} These are simulated purchases, not observed campaign results.</div>`,
       `<div class="panelhead">Purchase rate <small>$${offer} offer</small></div>
       ${bars([`Offer · ${a}/${size - n}`, `Control · ${b}/${n}`], [Number((100 * ra).toFixed(2)), Number((100 * rb).toFixed(2))], "%")}
-      <p>Difference: ${((ra - rb) * 100).toFixed(2)} percentage points.</p><p>Discounts cost $${a * offer}, including orders that might have happened anyway.</p>
+      <p>With the offer, ${pct(ra)} bought online. The offer needed ${pct((rb * 18) / (18 - offer))} to match the control group’s margin.</p><p>Discounts cost $${a * offer}, including orders that might have happened anyway.</p>
       <p>Export all ${size} simulated assignments, signals and outcomes for analysis.</p>`,
       "Download CSV ↓",
       () => {

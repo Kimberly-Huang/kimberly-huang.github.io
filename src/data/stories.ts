@@ -15,7 +15,12 @@ export const stories = [
     ],
     evidence: "The four outputs were presentations, approval documents, letters and workshop photo decks. The tests covered source extraction, chart values, layout, Word formatting, photo grouping and access controls.",
     next: "I’d compare time to an accepted file against the existing template process, then review corrections separately for factual errors and formatting issues.",
-    demo: "Build a field report",
+    card: "I built an AI editor that turns wind farm service records into editable PowerPoint reports and checks the numbers against the source.",
+    purpose: "Wind farm teams needed slides they could update without rebuilding charts by hand.",
+    ownership: "I built an AI editor that checks draft figures against service logs and exports PowerPoint slides with editable charts.",
+    outcome: "Internal pilot · 4 document workflows · 78 automated tests",
+    demo: "Create a service report",
+    simulation: "Sample data · Local template",
     note: "Reconstructed with fictional service logs. Drafts use local templates, not the internal AI service."
   },
   {
@@ -26,7 +31,7 @@ export const stories = [
     problem: "A student can report a leak without knowing what caused it. Facilities staff need a useful work order without an invented diagnosis.",
     contribution: "On a team of three, I helped build the path from a student report to a draft work order, including evidence labels and follow-up with the reporter.",
     result: "Our working prototype placed third overall at The City Hacks The State.",
-    role: "Co-builder · With Rosemary Li and Nuo Chen · Jun 2026",
+    role: "with Rosemary Li and Nuo Chen · Jun 2026",
     decisions: [
       ["What can the system actually know?", "We matched a report to building records and brought in NYC school, violation and 311 data. A nearby incident is context, not proof of a cause. I worked on showing the basis for individual claims so an operator could question them before acting."],
       ["Where was a stronger model useful?", "We used fast models for specialist tasks and reserved a stronger model for combining evidence across sources. Rules handled steps that didn’t require interpretation. The operator could inspect the supervisor’s routing across seven specialists."],
@@ -34,7 +39,12 @@ export const stories = [
     ],
     evidence: "We demonstrated a dashboard, a trace of agent decisions and a working feedback loop. The asset connection was read-only, so the prototype kept changes in memory. Its original “Verified” label meant directly reported, not independently confirmed.",
     next: "I’d compare drafts with and without claim labels, tracking unsupported diagnoses that reviewers accept, review time and cost per usable draft.",
-    demo: "Manage a work order",
+    card: "I helped build a school repair copilot that shows staff what’s known and lets students reopen unresolved tickets.",
+    purpose: "School staff need to act on a student’s report without guessing what caused the problem.",
+    ownership: "In a team of three, I helped build the evidence labels, work order drafts and follow-up that lets students reopen a ticket.",
+    outcome: "3rd place at The City Hacks The State",
+    demo: "Handle a school repair",
+    simulation: "Fictional school · Local rules",
     note: "Fictional school and service history. Local matching and draft rules stand in for the live agents. Nothing is dispatched."
   },
   {
@@ -45,7 +55,7 @@ export const stories = [
     problem: "A retailer had more than 2.5 million store-only customers. The CRM team needed a way to prioritize outreach and find out whether an offer changed behavior.",
     contribution: "I helped build and validate a five-factor score, checked the metric definitions and turned our team’s findings into an interactive decision dashboard.",
     result: "The highest-priority segment converted at 6.41× the base rate the following month. We proposed a randomized pilot.",
-    role: "Customer analytics & decision dashboard · Jun–Aug 2026",
+    role: "Analytics & dashboard · Jun–Aug 2026",
     decisions: [
       ["Why a transparent score?", "The CRM team needed to refresh the ranking and explain why a group was selected. We used five weighted factors. I checked the scoring parameters and how rankings changed when the weights moved. A stable overall ranking can still hide changes in who makes the contact list."],
       ["How did the analysis become a product?", "I organized the dashboard around the decisions managers had to make: who to contact, what to offer and how to test it. I built filters and linked recommendations to their supporting charts so a reader could inspect the evidence behind a number."],
@@ -53,7 +63,12 @@ export const stories = [
     ],
     evidence: "We scored customers using one month’s information and checked purchases the next month. All eight pre-set checks passed. The 6.41× ratio describes the highest-priority segment, not the effect of a campaign or the entire proposed pilot.",
     next: "We recommended a 91,075-customer pilot across two priority groups. Randomly withholding the offer from part of that audience would let us estimate additional purchases while monitoring margin and complaints.",
-    demo: "Plan an activation pilot",
+    card: "I built a dashboard to help a retailer decide which in-store shoppers to contact for a first online order and how to test a discount.",
+    purpose: "Which store customers are likely to buy online for the first time, and is a discount worth it?",
+    ownership: "I helped validate our team’s five-factor ranking and built the dashboard that turned it into an outreach plan.",
+    outcome: "Historical result · The top group’s first online purchase rate was 6.41× the average. The discount test was a proposal.",
+    demo: "Test a first-order discount",
+    simulation: "Simulated retail data",
     note: "Synthetic customer history and illustrative weights. Simulated outcomes are separate from the capstone findings."
   }
 ] as const;

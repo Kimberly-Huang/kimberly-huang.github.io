@@ -420,6 +420,247 @@ figcaption {
   padding-top: 16px;
 }
 
+/* Product context belongs at the demo deep link too. */
+.project-intro {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 0 0 28px;
+}
+.project-intro h1 {
+  margin: 6px 0 12px;
+  font-size: clamp(38px, 4.15vw, 55px);
+}
+.project-intro .back {
+  padding: 4px 0;
+  color: var(--rust);
+}
+.project-intro .byline {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.project-intro .purpose {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-bottom: 9px;
+}
+.project-intro .outcome {
+  color: var(--rust);
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 12px;
+}
+.project .workspace {
+  margin-top: 0;
+  overflow: clip;
+}
+.project .commands {
+  background: #fff;
+  padding-block: 12px;
+}
+.workspace .panes {
+  padding-block: 24px;
+}
+.wbar button {
+  flex: none;
+}
+.wbar .eyebrow {
+  display: block;
+  letter-spacing: 0.01em;
+}
+.preview .panelhead small {
+  text-align: right;
+}
+.workspace .panes .notice[data-error="true"] {
+  background: #fff3dd;
+  color: #7d4100;
+}
+.workspace .panes .notice[data-error="false"] {
+  background: #edf7ef;
+  color: #175534;
+}
+.workspace .controls .notice {
+  margin: 12px 0;
+}
+.workspace .controls button[data-fix] {
+  width: 100%;
+  color: var(--theme);
+}
+.workspace .controls button[data-fix]:disabled {
+  opacity: 1;
+  border-color: transparent;
+  cursor: default;
+}
+.workspace .controls .live-result {
+  font-size: 15px;
+  color: var(--theme);
+  font-weight: 500;
+  display: block;
+  margin: 10px 0 0;
+}
+.workspace .queue:not([aria-pressed="true"]) {
+  border-color: var(--line);
+}
+.workspace .queue .route {
+  display: none;
+  color: var(--theme);
+  font-weight: 500;
+  font-size: 14px;
+}
+.workspace .queue[aria-pressed="true"] .route {
+  display: block;
+}
+.workspace .controls .comparison {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.project .wbar {
+  padding-block: 12px;
+}
+.project .steps {
+  padding-block: 10px;
+}
+.project .preview .slidecard {
+  padding: 14px 18px;
+}
+.project .slidecard .stat {
+  font-size: 26px;
+  margin: 8px 0;
+}
+.project .slidecard p {
+  margin: 5px 0;
+}
+@media (min-width: 801px) {
+  .project-intro h1 {
+    font-size: clamp(36px, 3.8vw, 50px);
+  }
+  .project-intro {
+    padding-bottom: 20px;
+  }
+  .project .wbar {
+    justify-content: start;
+    gap: 10px;
+  }
+  .wbar > div {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 22px;
+  }
+  .project .wbar h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .project .wbar button {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
+.workspace .controls details {
+  margin-top: 16px;
+}
+.workspace .controls summary {
+  font-size: 15px;
+}
+.workspace .controls summary:after {
+  margin-left: auto;
+}
+.workspace .preview .report-chart {
+  margin: 14px 0;
+}
+.workspace .queue {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 5px 0;
+  background: transparent;
+}
+.workspace .queue[aria-pressed="true"] {
+  border-color: var(--theme);
+  background: var(--wash);
+}
+.workspace .queue span {
+  display: block;
+  font-weight: 400;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.workspace .record-list {
+  margin: 12px 0 0;
+}
+.workspace .record-list dt {
+  font-size: 14px;
+  color: var(--theme);
+  font-weight: 600;
+}
+.workspace .record-list dd {
+  margin: 0 0 12px;
+}
+.workspace .scenario {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.workspace .scenario button {
+  font-size: 15px;
+  padding: 9px 12px;
+}
+.workspace .scenario [aria-pressed="true"] {
+  color: var(--theme);
+  background: var(--wash);
+  border-color: currentColor;
+}
+.workspace .compare {
+  padding: 12px 0 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.workspace .compare .metric {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.workspace .compare .metric i {
+  background: #627589;
+}
+.workspace .compare .metric:last-child i {
+  background: var(--theme);
+}
+@media (max-width: 800px) {
+  .project-intro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0 0 20px;
+  }
+  .project-intro h1 {
+    font-size: clamp(32px, 6vw, 42px);
+    margin: 5px 0;
+  }
+  .project-intro .purpose {
+    font-size: 18px;
+  }
+  .project-intro .byline,
+  .project-intro .outcome {
+    font-size: 14px;
+  }
+  .project-intro p {
+    font-size: 16px;
+  }
+  .project-intro .outcome {
+    margin-top: 7px;
+  }
+  .project .commands {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .project .panes {
+    padding-block: 16px;
+  }
+}
+
 /* Interactive studies */
 .workspace {
   --theme: #205d8a;
@@ -457,7 +698,7 @@ figcaption {
   letter-spacing: -0.025em;
   margin-top: 5px;
 }
-.wbar .eyebrow {
+.project .wbar .eyebrow {
   color: var(--theme);
   font-size: 14px;
 }
@@ -611,8 +852,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 9px;
 }
-.check:has(:checked),
-.queue[data-selected="true"] {
+.check:has(:checked) {
   border-color: var(--theme);
   background: var(--wash);
 }
@@ -632,9 +872,7 @@ textarea {
   border-radius: 9px;
   padding: 10px 14px;
 }
-.queue p {
-  margin: 2px 0;
-}
+
 .stat {
   display: block;
   font-size: clamp(24px, 2.5vw, 36px);

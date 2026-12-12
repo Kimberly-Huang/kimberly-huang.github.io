@@ -2,10 +2,10 @@
 import type {Story} from "../data/stories";
 const {story} = Astro.props as {story:Story};
 ---
-<section class="workspace" id="demo" data-project={story.slug} aria-label={story.demo}>
-  <div class="wbar"><div><span class="eyebrow">{story.title} · Synthetic data</span><h2>{story.demo}</h2></div><button type="button" data-reset>Reset ↺</button></div>
+<section class="workspace" data-project={story.slug} aria-label={story.demo}>
+  <div class="wbar"><div><span class="eyebrow">Demo · {story.simulation}</span><h2>{story.demo}</h2></div><button type="button" data-reset>Reset</button></div>
   <div class="stage"><noscript>Enable JavaScript to run the demo. The project notes are available below.</noscript></div>
-  <div class="note"><p>{story.note}</p><a href="#story">How I worked on this ↓</a><a href="/#work">All projects ↑</a></div>
+  <div class="note"><p>{story.note}</p><a href="#story">Read the story ↓</a><a href="/#work">All projects →</a></div>
 </section>
 <script>
   import { mount } from "../demos/workspace";
