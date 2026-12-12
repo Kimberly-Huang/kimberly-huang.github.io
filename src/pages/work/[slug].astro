@@ -2,125 +2,70 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import ProjectPreview from "../../components/ProjectPreview.astro";
+import Example from "../../components/Example.astro";
 import CaseStudyFlow from "../../components/CaseStudyFlow.astro";
+import { stories } from "../../data/stories";
 import { featuredProjects } from "../../data/projects";
 import { caseStudies } from "../../data/caseStudies";
 
 export function getStaticPaths() {
-  return featuredProjects.map((project, index) => ({
-    params: { slug: project.slug },
-    props: {
-      project,
-      study: caseStudies[project.slug],
-      nextProject: featuredProjects[(index + 1) % featuredProjects.length],
-    },
-  }));
+  return [...stories,...featuredProjects].map(({slug}) => ({params:{slug}}));
 }
-
-const { project, study, nextProject } = Astro.props;
+const slug = Astro.params.slug!;
+const index = stories.findIndex(s=>s.slug===slug);
+const story = stories.find(s=>s.slug===slug);
+const next = stories[(index+1)%stories.length];
+const project = featuredProjects.find(p=>p.slug===slug);
+const study = caseStudies[slug];
 ---
-
-<BaseLayout
-  title={`${project.title} — Kimberly Huang`}
-  description={`${project.summary} A case study by Kimberly Huang.`}
->
+<BaseLayout title={(story?.title ?? project?.title)+' — Kimberly Huang'} description={story?.contribution ?? project?.summary}>
   <Header />
-  <main id="main" class="case-main">
-    <section class="case-hero">
-      <div class="case-hero-copy">
-        <a class="back-link" href="/#work">← Selected work</a>
-        <p class="eyebrow">{project.eyebrow}</p>
-        <h1>{project.title}</h1>
-        <p class="case-thesis">{study.thesis}</p>
-        <div class="case-role">
-          <span>My role</span>
-          <p>{study.role}</p>
+  <main id="main" class="case">
+    <a href={story ? '/#work':'/#projects'} class="back">← {story ? 'Case studies' : 'Projects'}</a>
+    {story && <>
+      <p class="eyebrow">{story.company} / {story.category}</p>
+      <h1>{story.title}</h1>
+      <p class="role">{story.role}</p>
+      <p class="lead">{story.problem}</p>
+      <p>{story.contribution}</p>
+      <p class="result">{story.result}</p>
+      <section class="try">
+        <div><h2>{story.demo}</h2>
+          <p>{index === 0 ? "The draft says 148. The source says 128. Correct the draft and see what changes on the slide." : index === 1 ? "Put yourself in the student’s shoes. The maintenance team says the job is done. What do you see?" : "Change the offer group’s purchase rate. See what happens when it falls below the group that got no offer."}</p>
+          <p class="note">{story.note}</p>
         </div>
-        <div class="project-links case-hero-links">
-          {project.demo && <a class="project-action project-action-primary" href={project.demo} target="_blank" rel="noreferrer">{project.demoLabel ?? "Live product"} <span aria-hidden="true">↗</span></a>}
-          {project.video && <a class="project-action" href={project.video} target="_blank" rel="noreferrer">Demo video <span aria-hidden="true">↗</span></a>}
-          {project.repo && <a class="project-action" href={project.repo} target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>}
-        </div>
-      </div>
-      <div class="case-hero-visual">
-        <ProjectPreview kind={project.preview} />
-      </div>
-    </section>
-    {study.publicNote && <aside class="public-case-note">{study.publicNote}</aside>}
-
-    <dl class="case-facts" aria-label="Project facts">
-      {study.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
-    </dl>
-
-    <section class="case-context">
-      <p class="section-label">The operating problem</p>
-      <p>{study.context}</p>
-    </section>
-
-    <section class="case-evidence" aria-labelledby="evidence-title">
-      <div class="case-section-heading">
-        <p class="section-label">Evidence</p>
-        <div><h2 id="evidence-title">{study.evidenceTitle ?? "Scope and evidence"}</h2><p>{study.evidenceNote ?? "These figures describe the build and its recognition, not measured production impact."}</p></div>
-      </div>
-      <div class="case-metrics" aria-label="Current build scope">
-        {study.metrics.map((metric) => <div><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-      </div>
-    </section>
-
-    {study.gallery.length > 0 && <section class="case-shots" aria-labelledby="shots-title">
-      <div class="case-section-heading">
-        <p class="section-label">Inside the build</p>
-        <div>
-          <h2 id="shots-title">Inside the product</h2>
-          <p>Screenshots captured from the application.</p>
-        </div>
-      </div>
-      <div class="case-gallery">
-        {study.gallery.map((item) => (
-          <figure>
-            <picture>
-              <source srcset={`${item.src}.webp`} type="image/webp" />
-              <img src={`${item.src}.jpg`} alt={item.alt} width="1600" height="840" loading="lazy" decoding="async" />
-            </picture>
-            <figcaption><strong>{item.label}</strong>{item.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>}
-
-    <section class="case-process" aria-labelledby="process-title">
-      <div class="case-section-heading">
-        <p class="section-label">System workflow</p>
-        <div><h2 id="process-title">Explore the workflow</h2><p>Select a stage to see the decision and supporting evidence.</p></div>
-      </div>
-      <CaseStudyFlow slug={study.slug} steps={study.flow} />
-    </section>
-
-    <div class="case-narratives">
-      {study.sections.map((section, index) => (
-        <section class="case-narrative">
-          <div><p class="section-label">{String(index + 1).padStart(2, "0")} / {section.eyebrow}</p><h2>{section.title}</h2></div>
-          <div>{section.body.map((paragraph) => <p>{paragraph}</p>)}</div>
-        </section>
-      ))}
-    </div>
-
-    <aside class="case-limitation" aria-labelledby="limitation-title">
-      <p class="section-label">Scope &amp; limitations</p>
-      <h2 id="limitation-title">What the evidence does not establish</h2>
-      <p>{study.limitation}</p>
-    </aside>
-
-    <section class="case-principles">
-      <p class="section-label">Design principles</p>
-      <ol>{study.principles.map((principle) => <li>{principle}</li>)}</ol>
-    </section>
-
-    <section class="next-case">
-      <p class="section-label">Next case study</p>
-      <a href={`/work/${nextProject.slug}`}><span>{nextProject.title}</span><span aria-hidden="true">→</span></a>
-    </section>
+        <Example story={story}/>
+      </section>
+      {story.decisions.map(([title,text])=><section class="decision"><h2>{title}</h2><p>{text}</p></section>)}
+      <section class="decision"><h2>{index === 2 ? "What the score predicted" : "What we tested and delivered"}</h2><p>{story.evidence}</p>
+        <h3>{index === 2 ? "The proposed test" : "What I’d measure next"}</h3><p>{story.next}</p>
+      </section>
+      {index === 1 && <section class="decision">
+        <h2>Inside the prototype</h2>
+        <p><a href="https://github.com/lvelf/Student-Signal-Copilot">View the team’s source code ↗</a></p>
+        <figure><a href="/images/work/ssc-confidence.jpg"><img src="/images/work/ssc-confidence.webp" alt="Signal Copilot’s confidence labels and supporting evidence" loading="lazy"/></a>
+        <figcaption>Each claim has its own evidence label. Open the image for a full-size view.</figcaption></figure>
+        <details><summary>See the routing and follow-up screens</summary>
+          {['trace','verification'].map((key,i)=><figure><a href={'/images/work/ssc-'+key+'.jpg'}><img src={'/images/work/ssc-'+key+'.webp'} loading="lazy" alt={i?'Follow-up with the student':'Routing decisions by specialist agent'}/></a></figure>)}
+        </details>
+      </section>}
+      <a class="next" href={'/work/'+next.slug}><small>Next case study</small>{next.title} →</a>
+    </>}
+    {project && study && <>
+      <p class="eyebrow">{project.eyebrow}</p><h1>{project.title}</h1>
+      <p class="lead">{study.context}</p><p>{study.role}</p>
+      <div class="social">{slug==='crewverify' ? <a class="primary" href="#walkthrough">View walkthrough ↓</a> : <a class="primary" href={project.demo}>Open prototype ↗</a>}<a href={project.repo}>Source ↗</a>{project.video && <a href={project.video}>Video ↗</a>}</div>
+      <section class="decision" id="walkthrough"><h2>How it works</h2>
+        <CaseStudyFlow slug={slug} steps={study.flow}/>
+      </section>
+      {study.sections.map(section=><section class="decision"><h2>{section.title}</h2>{section.body.map(p=><p>{p}</p>)}</section>)}
+      <section class="decision"><h2>Inside the build</h2>
+        {study.gallery.map(item=><figure><a href={item.src+'.jpg'}><img loading="lazy" src={item.src+'.webp'} alt={item.alt}/></a><figcaption>{item.caption}</figcaption></figure>)}
+        <p>{study.limitation}</p>
+        {slug==='crewverify' && <p><a href={project.demo}>Reviewer workspace (sign-in required) ↗</a></p>}
+      </section>
+      <a class="next" href="/#projects">Explore other projects →</a>
+    </>}
   </main>
   <Footer />
 </BaseLayout>

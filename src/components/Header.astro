@@ -1,32 +1,19 @@
 ---
 import { site } from "../data/site";
+const links = [["work","Case studies"],["experience","Experience"],["projects","Projects"],["education","Education"],["contact","Contact"]];
 ---
-
-<header class="profile-rail" data-header>
-  <a class="profile-home" href="/" aria-label={`${site.name} home`}>
-    <picture>
-      <source srcset="/images/kimberly-avatar-256.webp" type="image/webp" />
-      <img src="/images/kimberly-avatar-256.jpg" alt="Kimberly Huang" width="256" height="256" fetchpriority="high" />
-    </picture>
-    <span class="profile-name">{site.name}</span>
+<header class="profile">
+  <a href="/" class="identity" aria-label="Kimberly Huang home">
+    <img src="/images/kimberly-avatar-256.jpg" width="256" height="256" alt="" fetchpriority="high"/>
+    <span><strong>{site.name}</strong><span>AI product &amp; analytics</span></span>
   </a>
-  <p class="profile-role">{site.role}</p>
-  <p class="profile-bio">Turning business problems into useful AI workflows and measurable decisions.</p>
-  <p class="profile-location">New York · Columbia University</p>
-  <nav class="profile-nav" aria-label="Primary navigation" data-menu>
-    <a href="/#work" data-nav="work"><span aria-hidden="true">01</span>Selected work</a>
-    <a href="/#experience" data-nav="experience"><span aria-hidden="true">02</span>Experience</a>
-    <a href="/#education" data-nav="education"><span aria-hidden="true">03</span>Education</a>
-    <a href="/#contact" data-nav="contact"><span aria-hidden="true">04</span>Contact</a>
-  </nav>
-  <div class="reading-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-  <div class="profile-contact">
-    <a class="profile-resume" href={site.resume} download="Kimberly_Huang_CV_2026.pdf">Download CV <span aria-hidden="true">↓</span></a>
-    <div class="profile-socials">
-      <a href={`mailto:${site.email}`}>Email</a>
-      <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
-    </div>
-    <p class="profile-status"><span>{site.availability}</span><span>MS Applied Analytics · Dec 2026</span></p>
+  <p class="availability">New York · Columbia University<br />Seeking full-time AI PM roles.</p>
+  <div class="actions"><a class="primary" href={site.resume} download>Download CV <span aria-hidden="true">↓</span></a>
+    <a href={'mailto:'+site.email}>Email <span aria-hidden="true">↗</span></a>
   </div>
+  <nav aria-label="Primary navigation">
+    {links.map(([id,name])=><a href={'/#'+id} data-nav={id}>{name}</a>)}
+  </nav>
+  <div class="progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="social"><a href={site.linkedin}>LinkedIn ↗</a><a href={site.github}>GitHub ↗</a></div>
 </header>

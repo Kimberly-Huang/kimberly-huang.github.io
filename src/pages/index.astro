@@ -1,91 +1,79 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import Footer from "../components/Footer.astro";
+import Example from "../components/Example.astro";
+import { stories } from "../data/stories";
 import { additionalProjects, featuredProjects } from "../data/projects";
-import { site } from "../data/site";
-
-const selectedSlugs = ["ai-document-platform", "student-signal-copilot", "jbs-conversion-strategy"];
-const selectedProjects = selectedSlugs.map((slug) => featuredProjects.find((project) => project.slug === slug)!);
-const moreProjects = [...featuredProjects.filter((project) => !selectedSlugs.includes(project.slug)), ...additionalProjects];
 ---
-
 <BaseLayout>
   <Header />
-  <main id="main" class="home-main">
-    <section class="introduction" aria-labelledby="hero-title">
-      <p class="intro-label">AI product management · Technical &amp; analytical depth</p>
-      <h1 id="hero-title">AI products, grounded<br /> in business problems.</h1>
-      <p>I turn business needs into AI workflows, define what needs human review, and measure whether the solution works. My experience spans enterprise AI at Deutsche Windtechnik, growth experiments at Temu and customer strategy at Columbia.</p>
-      <div class="intro-actions">
-        <a href="#work" class="intro-link">Explore selected work <span aria-hidden="true">↓</span></a>
-        <a href={site.resume} class="intro-link intro-cv" download="Kimberly_Huang_CV_2026.pdf">Download CV <span aria-hidden="true">↗</span></a>
-      </div>
+  <main id="main">
+    <section class="intro" id="about">
+      <h1>I build AI tools for the person<br class="wide"/> who has to <em>make the call.</em></h1>
+      <p>I’m Kimberly. I studied finance in Dundee and ran growth experiments at Temu. When sales went up but margins fell, my job was to figure out why. I wanted to build the tools people would use to decide what to do next.</p>
+      <p>That took me to Columbia for applied analytics and to Deutsche Windtechnik, where I built AI tools for teams reviewing wind turbine repairs and preparing reports.</p>
     </section>
-
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <h2 id="work-title">Selected work</h2>
-        <p>The problem, the product decision and the evidence behind it.</p>
-      </div>
-      <div class="featured-work">
-        {selectedProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-      <details class="additional-work">
-        <summary>More builds <span>CrewVerify · LabLens · TabFlow · signal.repairs</span></summary>
-        <div class="more-work-list">
-          {moreProjects.map((project) => <ProjectCard project={project} compact />)}
-        </div>
+    <section id="work" class="block">
+      <h2>Selected case studies</h2>
+      {stories.map(story => (
+        <article class="feature">
+          <div class="copy">
+            <p class="eyebrow">{story.company} <span> / </span> {story.category}</p>
+            <h3><a href={'/work/'+story.slug}>{story.title}</a></h3>
+            <p>{story.problem}</p>
+            <p>{story.contribution}</p>
+            <p class="result">{story.result}</p>
+            <a class="more" href={'/work/'+story.slug} aria-label={'Read case study: '+story.title}>Read case study <span>→</span></a>
+          </div>
+          <Example story={story}/>
+        </article>
+      ))}
+    </section>
+    <section class="block" id="experience">
+      <h2>Experience</h2>
+      <article class="entry">
+        <div class="line"><h3>Deutsche Windtechnik</h3><time>Jun–Sep 2026</time></div>
+        <p class="role">AI &amp; Data Engineer Intern · Houston, TX</p>
+        <p>I built tools for reviewing repair reports, preparing documents and checking receivables. The right level of automation was different for each team.</p>
+        <ul>
+          <li><strong>Operations.</strong> I linked reused photos to the turbine, blade and original report so reviewers could inspect the context. The pipeline read 171 reports without a read error.</li>
+          <li><strong>Finance.</strong> I kept receivables calculations in tested code so the figures could be reconciled to the ledger, even when an AI assistant handled the follow-up.</li>
+          <li><strong>Maintenance.</strong> I designed a handoff where AI could investigate an exception, but an engineer had to approve action in the system of record.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="line"><h3>Temu / PDD Holdings</h3><time>Jun 2024–Jul 2025</time></div>
+        <p class="role">Data Analyst, Growth &amp; Operations · Shenzhen, China</p>
+        <p>Sales could climb while margins fell. I broke down changes in order volume, basket value and product mix to show where discounts were eroding profitability.</p>
+        <ul><li>I tested offers and banner designs against control groups and recommended a variant for new-user activation.</li>
+        <li>I automated reporting across 20 regions with SQL and Power BI, reducing manual reporting effort by 40%.</li></ul>
+      </article>
+    </section>
+    <section id="projects" class="block">
+      <h2>More projects</h2>
+      <p>Try a forecast, walk through a timesheet review or test your intuition in a physics lab.</p>
+      <article class="build">
+        <h3>Hurricane Wind Lab</h3>
+        <p>Can a compact neural network spot a storm about to strengthen? Run a forecast on archived data, then reveal what happened. I included a case the model misses.</p>
+        <div class="social"><a href="https://hurricane-wind-lab.vercel.app/">Run a forecast ↗</a><a href="https://github.com/Kimberly-Huang/florida-hurricane-window-risk">Source ↗</a></div>
+      </article>
+      {featuredProjects.filter(p=>p.demo).map(p=><article class="build">
+        <h3>{p.title}</h3><p>{p.shortSummary}</p>
+        <div class="social">{p.slug==='crewverify' ? <a href="/work/crewverify">Explore the review workflow →</a> : <><a href={p.demo}>Open {p.title} ↗</a><a href={'/work/'+p.slug}>Behind the build →</a></>}</div>
+      </article>)}
+      <details><summary>More on GitHub</summary>{additionalProjects.map(p=><article class="build"><h3><a href={p.repo}>{p.title} ↗</a></h3><p>{p.summary}</p></article>)}</details>
+    </section>
+    <section class="block" id="education">
+      <h2>Education</h2>
+      <article class="entry"><div class="line"><h3>Columbia University</h3><time>Sep 2025–Dec 2026</time></div>
+        <p>MS in Applied Analytics · GPA 4.0/4.0 · Expected December 2026</p></article>
+      <article class="entry"><div class="line"><h3>University of Dundee</h3><time>Sep 2020–Jun 2024</time></div>
+        <p>BSc in Applied Finance · Top 1% of cohort · ACCA certified</p></article>
+      <details><summary>Methods &amp; tools</summary>
+        <p><strong>Product analytics:</strong> A/B testing, customer scoring, funnel analysis, SQL, Python, Snowflake, Power BI and Tableau.</p>
+        <p><strong>AI &amp; engineering:</strong> LLM APIs, MCP, evaluation design, Airflow, PyTorch and scikit-learn.</p>
       </details>
-    </section>
-
-    <section class="experience-section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <h2 id="experience-title">Experience</h2>
-        <p>Hands-on delivery and the analytics behind business decisions.</p>
-      </div>
-      <div class="experience-list">
-        <article class="career-entry">
-          <div class="career-heading"><h3>Deutsche Windtechnik</h3><span>Jun–Sep 2026</span></div>
-          <p class="career-role">AI &amp; Data Engineer Intern · Houston, Texas</p>
-          <ul class="career-points">
-            <li>Launched an AI document platform across four workflows, with brand and fact checks and 78 tests.</li>
-            <li>Automated repair-report review and validated the pipeline on 171 reports with zero read errors.</li>
-            <li>Defined the boundary between AI investigation, engineer approval and ERP actions; built deterministic finance logic for receivables.</li>
-          </ul>
-          <p class="confidential-note">Internal data and interfaces are confidential. The case study explains the product approach without exposing operational records.</p>
-        </article>
-        <article class="career-entry">
-          <div class="career-heading"><h3>Temu / PDD Holdings</h3><span>Jun 2024–Jul 2025</span></div>
-          <p class="career-role">Data Analyst, Growth and Operations · Shenzhen, China</p>
-          <ul class="career-points">
-            <li>Ran A/B tests on promotional offers and banner designs, recommending a winning variant that lifted new-user activation 12%.</li>
-            <li>Automated reporting across 20 regions and 15+ KPIs, reducing manual reporting effort 40%.</li>
-            <li>Analyzed GMV and margin variance to identify where discount-driven growth eroded profitability.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="education-section" id="education" aria-labelledby="education-title">
-      <span id="about" class="legacy-anchor" aria-hidden="true"></span>
-      <div class="section-heading"><h2 id="education-title">Education &amp; toolkit</h2></div>
-      <div class="education-list">
-        <article class="career-entry">
-          <div class="career-heading"><h3>Columbia University</h3><span>Sep 2025–Dec 2026</span></div>
-          <p>MS Applied Analytics · GPA 4.0 · Expected December 2026</p>
-        </article>
-        <article class="career-entry">
-          <div class="career-heading"><h3>University of Dundee</h3><span>Sep 2020–Jun 2024</span></div>
-          <p>BSc Applied Finance · Top 1% · ACCA certified</p>
-        </article>
-      </div>
-      <dl class="skills-list" aria-label="Core skills">
-        <div><dt>Product decisions</dt><dd>Workflow design, human approval boundaries, AI evaluation, model cost trade-offs</dd></div>
-        <div><dt>Measurement</dt><dd>A/B testing, customer scoring, funnel analysis, KPI design, financial analysis</dd></div>
-        <div><dt>Hands-on tools</dt><dd>Python, SQL, Airflow, Snowflake, LLM APIs, MCP tools, Power BI, Tableau</dd></div>
-      </dl>
     </section>
   </main>
   <Footer />

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f4ef"/>
-  <rect x="72" y="80" width="56" height="4" fill="#3c5948"/>
-  <text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="3" fill="#3c5948">AI PRODUCT · STRATEGY &amp; ANALYTICS</text>
-  <text x="68" y="280" font-family="Georgia, serif" font-size="94" fill="#222823">Kimberly Huang</text>
-  <text x="72" y="365" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#626860">AI products, grounded in business problems.</text>
-  <line x1="72" y1="446" x2="1128" y2="446" stroke="#222823" stroke-opacity=".16"/>
-  <text x="72" y="510" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#626860">Product delivery · AI evaluation · Experimentation</text>
-  <text x="72" y="553" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#626860">New York · Columbia University</text>
+  <rect width="1200" height="630" fill="#fcfbf8"/>
+  <rect x="72" y="80" width="56" height="4" fill="#255397"/>
+  <text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="3" fill="#255397">AI PRODUCT &amp; ANALYTICS</text>
+  <text x="68" y="280" font-family="Georgia, serif" font-size="94" fill="#192432">Kimberly Huang</text>
+  <text x="72" y="365" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#405061">I build AI tools for the person who has to make the call.</text>
+  <line x1="72" y1="446" x2="1128" y2="446" stroke="#192432" stroke-opacity=".16"/>
+  <text x="72" y="510" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#405061">Product delivery · AI evaluation · Experimentation</text>
+  <text x="72" y="553" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#405061">New York · Columbia University</text>
 </svg>

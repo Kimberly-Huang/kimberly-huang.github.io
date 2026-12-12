@@ -1,0 +1,102 @@
+---
+import type { Story } from "../data/stories";
+const { story } = Astro.props as { story: Story };
+---
+<div class="sample" data-example={story.slug} role="group" aria-label={story.demo}>
+  {story.slug === 'ai-document-platform' ? (
+    <>
+      <div class="sheet">
+        <div class="sheet-head"><span class="doc-icon">P</span> Workshop recap <span>01 / 04</span></div>
+        <div class="slide">
+          <div><small>Attendance</small><strong data-count>148</strong><span>participants</span></div>
+          <svg viewBox="0 0 130 90" aria-hidden="true"><path d="M0 82H130M0 48H130M0 14H130" stroke="#dde3ec"/><path d="M9 82V53H29V82M40 82V39H60V82M71 82V45H91V82" fill="#afc6ef"/><rect x="102" y="10" width="20" height="72" fill="#355fae" data-bar/></svg>
+        </div>
+        <div class="source"><label>Source count <input data-source type="number" value="128" min="1" max="160" step="1" aria-label="Source attendance, 1 to 160"/></label></div>
+      </div>
+      <div class="sample-result" aria-live="polite" data-result>Draft and source disagree by 20.</div>
+      <button type="button" data-correct>Use source value <span aria-hidden="true">→</span></button>
+    </>
+  ) : story.slug === 'student-signal-copilot' ? (
+    <>
+      <div class="sheet">
+        <div class="sheet-head"><span class="signal-icon">⌁</span> Facilities inbox <span data-status>Reported fixed</span></div>
+        <blockquote>“Water is dripping from the ceiling outside room 204.”</blockquote>
+        <div class="ticket"><b>Reported</b><span>Water outside 204</span><b>Unknown</b><span>Source of leak</span></div>
+      </div>
+      <div class="sample-result" aria-live="polite" data-result>Staff mark the repair complete. Is it fixed?</div>
+      <div class="choices"><button type="button" data-answer="yes">Fixed</button><button type="button" data-answer="no">Still leaking</button></div>
+    </>
+  ) : (
+    <>
+      <div class="sheet">
+        <div class="sheet-head">Online purchases <span>1,000 per group</span></div>
+        <div class="bars"><div>Holdout <b>4%</b></div><i style="width:40%"></i><div>Offer <b data-rate>6%</b></div><i data-offer style="width:60%"></i></div>
+      </div>
+      <div class="sample-result" data-result aria-live="polite">20 more purchases per 1,000 customers.</div>
+      <label>Purchase rate <input type="range" aria-label="Offer group conversion rate" min="0" max="10" step="1" value="6" aria-valuetext="6 percent"/></label>
+    </>
+  )}
+  <small class="sample-kind">Interactive example · Fictional data</small>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-example]").forEach(box => {
+    const status = box.querySelector<HTMLElement>("[data-status]");
+    const result = box.querySelector<HTMLElement>("[data-result]")!;
+    const correct = box.querySelector<HTMLButtonElement>("[data-correct]");
+    const source = box.querySelector<HTMLInputElement>("[data-source]");
+    if (source && correct) {
+      let draft = 148;
+      const render = () => {
+        const count = source.valueAsNumber;
+        const valid = Number.isInteger(count) && count >= 1 && count <= 160;
+        const difference = Math.abs(draft - count);
+        box.querySelector("[data-count]")!.textContent = String(draft);
+        const bar = box.querySelector("[data-bar]")!;
+        const height = Math.round(draft * 72 / 148);
+        bar.setAttribute("height", String(height));
+        bar.setAttribute("y", String(82 - height));
+        correct.disabled = !valid;
+        result.textContent = !valid ? "Enter a whole number from 1 to 160." :
+          difference ? "Draft and source disagree by " + difference + "." : count + " matches the source. Ready for review.";
+        correct.textContent = difference || !valid ? "Use source value →" : "Reset draft ↺";
+      };
+      source.addEventListener("input", render);
+      correct.addEventListener("click", () => {
+        if (draft === source.valueAsNumber) {
+          draft = 148;
+          source.value = "128";
+        } else draft = source.valueAsNumber;
+        render();
+      });
+    }
+    box.querySelectorAll<HTMLButtonElement>("[data-answer]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.answer === "reset") {
+          if (status) status.textContent = "Reported fixed";
+          result.textContent = "Staff mark the repair complete. Is it fixed?";
+          button.dataset.answer = "yes";
+          button.textContent = "Fixed";
+          box.querySelector<HTMLButtonElement>('[data-answer="no"]')!.hidden = false;
+          return;
+        }
+        if (status) status.textContent = button.dataset.answer === "yes" ? "Closed" : "Reopened";
+        result.textContent = button.dataset.answer === "yes" ? "Closed · The reporter confirmed the fix." : "Reopened · Send back for inspection.";
+        const first = box.querySelector<HTMLButtonElement>('[data-answer="yes"]')!;
+        first.textContent = "Try again ↺";
+        first.dataset.answer = "reset";
+        first.focus({preventScroll:true});
+        box.querySelector<HTMLButtonElement>('[data-answer="no"]')!.hidden = true;
+      });
+    });
+    const slider = box.querySelector<HTMLInputElement>('input[type="range"]');
+    slider?.addEventListener("input", () => {
+      const rate = slider.valueAsNumber;
+      slider.setAttribute("aria-valuetext", rate + " percent");
+      box.querySelector("[data-rate]")!.textContent = rate + "%";
+      box.querySelector<HTMLElement>("[data-offer]")!.style.width = rate * 10 + "%";
+      const delta = (rate - 4) * 10;
+      result.textContent = delta === 0 ? "No difference in purchases." : Math.abs(delta) + (delta > 0 ? " more" : " fewer") + " purchases per 1,000 customers.";
+    });
+  });
+</script>

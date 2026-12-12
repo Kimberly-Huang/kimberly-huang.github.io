@@ -1,17 +1,9 @@
 ---
 import { site } from "../data/site";
 ---
-
-<footer class="site-footer" id="contact">
-  <div class="footer-shell">
-    <h2>Get in touch</h2>
-    <p>I’m exploring full-time AI Product Manager, Technical Product Manager and product analytics opportunities. Let’s talk about the problem your team is working on.</p>
-    <a class="footer-email" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a>
-    <div class="footer-links">
-      <a href={site.resume} download="Kimberly_Huang_CV_2026.pdf">Download CV (PDF) ↓</a>
-      <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-    </div>
-    <p class="footer-credit">© 2026 {site.name} · New York</p>
-  </div>
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p>I’m looking for a full-time AI product or technical product management role. I’m especially interested in teams building tools for people who work with complex records, decisions and approvals.</p>
+  <a class="email" href={'mailto:'+site.email}>{site.email} ↗</a>
+  <div class="social"><a href={site.resume} download>Download CV ↓</a><a href={site.linkedin}>LinkedIn ↗</a><a href={site.github}>GitHub ↗</a><a href="#top">Back to top ↑</a></div>
 </footer>
