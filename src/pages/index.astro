@@ -16,16 +16,33 @@ const labs = [
 <BaseLayout>
   <Header/>
   <main id="main">
-    <section class="hero">
-      <div>
-        <h1>Kimberly <em>Huang</em></h1>
-        <p>I build AI and data tools that let people check the evidence behind a decision, from a school repair to a retail offer.</p>
-        <div class="social"><a href="#about">More about me ↓</a><a href={site.github}>GitHub ↗</a><a href={site.linkedin}>LinkedIn ↗</a></div>
+    <section id="about" aria-label="About me">
+      <div class="hero">
+        <div class="intro">
+          <h1>Kimberly <em>Huang</em></h1>
+          <p class="lead">I build AI products in New York and study applied analytics at Columbia. My path here started with finance in Scotland and growth analytics in Shenzhen.</p>
+          <p>At Temu, I dug into why sales could grow while margins shrank. What pulled me into product work was the next question: <em>What should we try?</em></p>
+          <p>I like building something early enough for someone to change my mind. In Houston, I built an AI editor for a wind energy team. I’d focused on fitting photos onto slides. A colleague showed me what mattered more: finding the photos from a particular day. So I added a clickable index.</p>
+          <p>For fun, I built <a class="inline-link" href="#projects">Make 24</a>, a card game where every hand has a solution.</p>
+          <div class="social">
+            <a href={'mailto:'+site.email}>Email me ↗</a>
+            <a href={site.linkedin}>LinkedIn ↗</a>
+            <a href={site.github}>GitHub ↗</a>
+            <a href={site.resume} download>CV ↓</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="/images/kimberly-portrait-1400.jpg" width="1050" height="1400" fetchpriority="high" alt="Kimberly Huang at Columbia University"/>
+        </figure>
       </div>
-      <figure class="portrait">
-        <img src="/images/kimberly-portrait-1400.jpg" width="1050" height="1400" fetchpriority="high" alt="Kimberly Huang at Columbia University"/>
-        <svg viewBox="0 0 150 82" fill="none" aria-hidden="true"><path d="M4 67Q39 28 65 41C85 54 45 77 49 47S90 8 123 20M111 7l14 13-18 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </figure>
+      <div class="background">
+        <details class="history" id="experience"><summary>Experience</summary>
+          <p><strong>Deutsche Windtechnik</strong><br/>AI &amp; Data Engineer Intern · Houston · Jun–Sep 2026</p><p>I built a document editor, linked reused images to their original turbine repair reports and kept receivables calculations in tested code. The pipeline processed all 171 reports without a read error.</p>
+          <p><strong>Temu / PDD Holdings</strong><br/>Data Analyst, Growth &amp; Operations · Shenzhen · Jun 2024–Jul 2025</p><p>I tested offers and banner designs against controls, analyzed margin changes and automated reporting across 20 regions with SQL and Power BI, reducing manual effort by 40%.</p>
+        </details>
+        <details class="history" id="education"><summary>Education</summary><p><strong>Columbia University</strong><br/>MS in Applied Analytics · GPA 4.0 · Expected Dec 2026</p>
+        <p><strong>University of Dundee</strong><br/>BSc in Applied Finance · Top 1% · ACCA certified · 2024</p></details>
+      </div>
     </section>
     <section id="work" class="block">
       <div class="sectionline"><h2>Selected work</h2><span>Interactive projects &nbsp; / &nbsp; 2026</span></div>
@@ -38,21 +55,10 @@ const labs = [
       </article>)}</div>
     </section>
     <section class="block split" id="projects">
-      <div><h2>Lab</h2><p>Experiments in forecasting, learning and everyday software.</p></div>
-      <div>{labs.map(([name,description,url,link])=><a class="labrow" href={url}><h3>{name}</h3><span>{link}</span><p>{description}</p></a>)}</div>
-    </section>
-    <section class="block split" id="about">
-      <div><h2>About me</h2><a class="more" href={site.resume} download>Download CV ↓</a></div>
+      <div><h2>Lab</h2><p>A place for small experiments, from teaching a physics concept to making sense of a browser full of tabs.</p></div>
       <div>
-        <p class="lead">I started in finance, where a number is only useful if you can explain where it came from.</p>
-        <p>At Temu in Shenzhen, I studied what happened when sales went up but margins fell. Later, working on wind energy software in Houston, I found myself asking a similar question: when a tool flags a repair photo or puts a number on a slide, can someone trace it back to the source?</p>
-        <p>That question follows me into the things I build in New York. I like making the evidence easy to inspect and giving people a way to correct the software when it gets something wrong.</p>
-        <div class="history" id="experience"><h3>Experience</h3>
-          <details><summary>Deutsche Windtechnik <span>2026</span></summary><p>AI &amp; Data Engineer Intern · Houston · Jun–Sep 2026</p><p>I built a document editor, linked reused images to their original turbine repair reports and kept receivables calculations in tested code. The report pipeline read 171 reports without a read error.</p></details>
-          <details><summary>Temu / PDD Holdings <span>2024–25</span></summary><p>Data Analyst, Growth &amp; Operations · Shenzhen · Jun 2024–Jul 2025</p><p>I tested offers and banner designs against controls, analyzed margin changes and automated reporting across 20 regions with SQL and Power BI, reducing manual effort by 40%.</p></details>
-        </div>
-        <div class="history" id="education"><h3>Education</h3><p><strong>Columbia University</strong><br/>MS in Applied Analytics · GPA 4.0 · Expected Dec 2026</p>
-        <p><strong>University of Dundee</strong><br/>BSc in Applied Finance · Top 1% · ACCA certified · 2024</p></div>
+        <a class="labrow" href="https://kimberly-huang.github.io/24points-game/"><h3>Make 24 <span lang="zh">· 24 点</span></h3><span>Play ↗</span><p>Can you make 24 using 3, 3, 8 and 8 exactly once? I built a browser version of the card game. The controls are in Chinese.</p></a>
+        {labs.map(([name,description,url,link])=><a class="labrow" href={url}><h3>{name}</h3><span>{link}</span><p>{description}</p></a>)}
       </div>
     </section>
   </main>

@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = "Kimberly Huang — AI Product & Analytics",
-  description = "Personal work by Kimberly Huang, a New York–based builder working across AI, product and data. Explore interactive models, case studies and experiments.",
+  description = "Meet Kimberly Huang, a New York–based AI product builder with a background in finance and analytics. Explore her work, experiments and the stories behind them.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site ?? Astro.url.origin);
@@ -20,7 +20,7 @@ const structuredData = {
   alternateName: "Qijing Huang",
   url: new URL("/", Astro.site ?? Astro.url.origin).toString(),
   image: new URL("/images/kimberly-portrait-1400.jpg", Astro.site ?? Astro.url.origin).toString(),
-  description: "Kimberly Huang builds tools at the intersection of applied AI, analytics and product design.",
+  description: "Kimberly Huang builds AI products in New York and has a background in finance, analytics and software development.",
   sameAs: [
     "https://www.linkedin.com/in/qijinghuang/",
     "https://github.com/Kimberly-Huang",

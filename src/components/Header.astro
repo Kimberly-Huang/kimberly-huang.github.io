@@ -8,5 +8,10 @@ import {site} from '../data/site';
     </svg>
     <span>{Astro.url.pathname==='/' ? 'New York, NY' : site.name}</span>
   </a>
-  <nav aria-label="Main"><a href="/#work" data-nav="work">Work</a><a href="/#projects" data-nav="projects">Lab</a><a href="/#about" data-nav="about">About</a><a href="#contact" data-nav="contact">Contact ↗</a></nav>
+  <nav aria-label="Main">
+    <a href="/#about" data-nav="about">About me</a>
+    <a href="/#work" data-nav="work">Work</a>
+    <a href="/#projects" data-nav="projects">Lab</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
 </header>
