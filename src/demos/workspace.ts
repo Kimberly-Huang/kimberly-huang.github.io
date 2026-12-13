@@ -61,6 +61,28 @@ export function mount(root: HTMLElement) {
       <form><div class="panes"><div class="controls">${left}</div><div class="preview">${right}</div></div>
       <div class="commands">${back ? '<button type="button" data-back>← Back</button>' : ""}<span role="status"></span>${action ? '<button class="primary" type="submit">' + action + "</button>" : ""}</div></form>`;
     const form = stage.querySelector("form")!;
+    if (step === 0) {
+      const button = document.createElement("button");
+      button.className = "peek";
+      button.type = "button";
+      const label =
+        key === "ai-document-platform"
+          ? "Slides ↓"
+          : key === "student-signal-copilot"
+            ? "Order ↓"
+            : "Scores ↓";
+      button.textContent = label;
+      const preview = form.querySelector<HTMLElement>(".preview")!;
+      const controls = form.querySelector<HTMLElement>(".controls")!;
+      button.onclick = () => {
+        const target = button.textContent === label ? preview : controls;
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+        button.textContent = target === preview ? "Inputs ↑" : label;
+      };
+      form.querySelector(".commands")!.prepend(button);
+    }
     form.onsubmit = (e) => {
       e.preventDefault();
       submit(new FormData(form));
@@ -74,8 +96,8 @@ export function mount(root: HTMLElement) {
         heading.focus({ preventScroll: true });
       }
       if (
-        root.getBoundingClientRect().top < -60 ||
-        root.getBoundingClientRect().top > innerHeight * 0.35
+        root.getBoundingClientRect().top < 68 ||
+        root.getBoundingClientRect().top > innerHeight * 0.23
       )
         root.scrollIntoView({ behavior: "instant" });
     }

@@ -25,10 +25,10 @@ const study = caseStudies[slug];
       <div class="project" id="demo">
         <div class="project-intro">
           <div>
-            <a href="/#work" class="back">← All work</a>
+            <div class="case-links"><a href="/#work" class="back">← All work</a><a href="#story">Project notes ↓</a></div>
             <h1>{story.title}</h1>
             <p>{story.company} · {story.category}</p>
-            <p class="byline">Kimberly Huang · {story.role}</p>
+            <p class="byline">Kimberly Huang{index===1 ? " " : " · "}{story.role}</p>
           </div>
           <div>
             <p class="purpose">{story.purpose}</p>
@@ -39,8 +39,8 @@ const study = caseStudies[slug];
         <Workspace story={story}/>
       </div>
       <section class="decision" id="story">
-        <p class="eyebrow">Project notes</p>
-        <h2>{["From a chat response to a usable file","A report is not a diagnosis","Prediction is not persuasion"][index]}</h2>
+        <div class="case-links"><p class="eyebrow">{story.company} · {story.title}</p><a href="#demo">Try the demo ↑</a></div>
+        <h2>{["Why a chat reply wasn’t enough","Who decides when a repair is done?","Would they have bought anyway?"][index]}</h2>
         <p>{story.problem}</p><p>{story.contribution}</p><p class="result">{story.result}</p>
       </section>
       {story.decisions.map(([title,text])=><section class="decision"><h2>{title}</h2><p>{text}</p></section>)}

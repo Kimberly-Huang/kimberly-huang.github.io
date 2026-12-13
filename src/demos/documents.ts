@@ -5,8 +5,9 @@ export function documents(show: Show) {
     title = "September service review",
     audience = "Operations",
     note = "",
-    draft = 0,
-    previous = true;
+    draft = 152;
+  const defaultAction =
+    "Review staffing with site leads before the next service cycle.";
   const total = () => values.reduce((a, b) => a + b, 0);
   function summarize(rows: number[], audience: string) {
     const max = Math.max(...rows);
@@ -16,30 +17,35 @@ export function documents(show: Show) {
     const peak = sites[rows.indexOf(max)];
     return audience === "Leadership"
       ? `${peak} accounted for ${Math.round((max * 100) / rows.reduce((a, b) => a + b))}% of completed visits.`
-      : `${peak} had the most visits (${max}). Check staffing there before the next service cycle.`;
+      : `${peak} had the most visits (${max}). Review that site’s workload.`;
   }
   const summary = () => summarize(values, audience);
+  const chart = (rows: number[]) =>
+    sites
+      .map(
+        (site, i) =>
+          `<div><b>${rows[i]}</b><i style="height:${Math.round((76 * rows[i]) / Math.max(...rows))}px"></i><span>${site}</span></div>`,
+      )
+      .join("");
   function sources() {
     const form = show(
       0,
-      `<h3>Service log</h3><p>Change a site’s visit count to see how the slides update.</p>
+      `<h3>September service log</h3><p>Update a site or switch readers. Check the summary and chart before reusing last month’s slides.</p>
       ${sites.map((site, i) => `<label class="rowfield">${site}<input type="number" required min="1" max="500" name="site${i}" value="${values[i]}"></label>`).join("")}
       <output class="live-result" data-live></output><label>Audience<select name="audience"><option>Operations</option><option>Leadership</option></select></label>
       <details><summary>Report title &amp; next action</summary>
       <label>Report title<input required maxlength="45" pattern=".*\\S.*" value="${esc(title)}" name="title"></label>
       <label>Action note (optional)<input maxlength="90" name="note" value="${esc(note)}" placeholder="Review staffing for the next service cycle"></label></details>`,
-      `<div class="panelhead">Preview from service log <small>2 slides</small></div>
+      `<div class="panelhead">Source preview <small>service_log.csv</small></div>
       <div class="slidecard"><small>01 / SUMMARY</small><h3 data-title></h3><strong class="stat" data-total></strong><p data-summary></p></div>
-      <div class="slidecard"><small>02 / VISITS BY SITE</small><div class="report-chart"></div></div>`,
+      <div class="slidecard"><small>02 / VISITS BY SITE</small><div class="report-chart"></div><p data-action></p></div>`,
       "Review draft →",
       (data) => {
         const rows = sites.map((_, i) => Number(data.get("site" + i)));
-        const changed = values.some((v, i) => v !== rows[i]);
         title = String(data.get("title")).trim();
         audience = String(data.get("audience"));
         note = String(data.get("note")).trim();
         values = rows;
-        if (!draft || changed) draft = previous ? 152 : total();
         review();
       },
     );
@@ -56,7 +62,7 @@ export function documents(show: Show) {
       const rows = fields.map((n) => n.valueAsNumber);
       const ok = fields.every((n) => n.validity.valid);
       form.querySelector("[data-live]")!.textContent = ok
-        ? `Source total: ${rows.reduce((a, b) => a + b)} visits · Previous report: 152`
+        ? `Log: ${rows.reduce((a, b) => a + b)} visits · Slide template: ${draft}`
         : "Enter 1 to 500 visits per site.";
       form.querySelector("[data-title]")!.textContent = titleField.value;
       form.querySelector("[data-total]")!.textContent = ok
@@ -65,38 +71,38 @@ export function documents(show: Show) {
       form.querySelector("[data-summary]")!.textContent = ok
         ? summarize(rows, select.value)
         : "Enter 1 to 500 visits per site.";
-      form.querySelector(".report-chart")!.innerHTML = ok
-        ? bars(sites, rows)
-        : "";
+      form.querySelector(".report-chart")!.innerHTML = ok ? chart(rows) : "";
     };
-    form.oninput = render;
-    render();
+    const noteField = form.querySelector<HTMLInputElement>("[name=note]")!;
+    const update = () => {
+      render();
+      form.querySelector("[data-action]")!.textContent =
+        "Next: " + (noteField.value.trim() || defaultAction);
+    };
+    form.oninput = update;
+    update();
   }
-  const action = () =>
-    note || "Review staffing with site leads before the next service cycle.";
+  const action = () => note || defaultAction;
   function review() {
     const form = show(
       1,
-      `<h3>Check the draft against the log</h3><p>The template carries over last month’s total of 152. Only a total that matches the current log can be exported.</p>
+      `<h3>Check the draft against the log</h3><p>The original template had 152 visits from August. Match the headline to September’s log before approving it.</p>
     <label>Draft total<input name="draft" type="number" min="1" max="2500" required value="${draft}"></label>
     <p class="notice" data-check aria-live="polite"></p><button type="button" data-fix>Replace with ${total()} visits</button>
     <label>Next action<input required pattern=".*\\S.*" maxlength="90" name="action" value="${esc(action())}"></label>`,
       `<div class="panelhead">${esc(title)}<small>Draft</small></div>
-    <strong class="stat" data-preview>${draft}</strong><p>visits in draft · ${audience}</p><div class="panelhead">Source: service_log.csv <strong>${total()} visits</strong></div>
+    <div class="reconcile"><div>Slide headline<strong class="stat" data-preview>${draft}</strong></div><div>Service log<strong class="stat">${total()}</strong></div></div><div class="panelhead">Completed visits <small>service_log.csv</small></div>
     ${bars(sites, values)}<p>${summary()}</p>`,
       "Approve & preview →",
       (data) => {
         if (Number(data.get("draft")) !== total()) return;
         draft = total();
-        previous = false;
         note = String(data.get("action")).trim();
         preview();
       },
       () => {
         note = form.querySelector<HTMLInputElement>("[name=action]")!.value;
-        draft = Number(
-          form.querySelector<HTMLInputElement>("[name=draft]")!.value,
-        );
+        if (input.validity.valid) draft = input.valueAsNumber;
         sources();
       },
     );
@@ -115,7 +121,7 @@ export function documents(show: Show) {
       form.querySelector("[data-check]")!.textContent = ok
         ? "The draft matches all four source rows."
         : input.validity.valid
-          ? `The draft is off by ${Math.abs(input.valueAsNumber - total())} visits. The four sites add up to ${total()}.`
+          ? `The draft is off by ${Math.abs(input.valueAsNumber - total())} visit${Math.abs(input.valueAsNumber - total()) === 1 ? "" : "s"}. The four sites add up to ${total()}.`
           : "Enter the total from the service log.";
       form.querySelector<HTMLButtonElement>('[type="submit"]')!.disabled = !ok;
     };
@@ -132,7 +138,7 @@ export function documents(show: Show) {
       `<h3>Your PowerPoint is ready</h3><p>Open the file in PowerPoint and choose Edit Data on the chart. The four source values travel with the slides.</p>
     <div class="notice">✓ Total matches source<br>✓ Four sites included<br>✓ ${audience} brief</div>
     <p>Source: service_log.csv · Synthetic records</p>`,
-      `<div class="slidecard"><small>01 / SUMMARY</small><h3>${esc(title)}</h3><strong class="stat">${total()} visits</strong><p>${summary()}</p></div><div class="slidecard"><small>02 / BY SITE</small>${bars(sites, values)}<p>${esc(note)}</p></div>`,
+      `<div class="slidecard"><small>01 / SUMMARY</small><h3>${esc(title)}</h3><strong class="stat">${total()} visits</strong><p>${summary()}</p></div><div class="slidecard"><small>02 / BY SITE</small><div class="report-chart">${chart(values)}</div><p>Next: ${esc(note)}</p></div>`,
       "Download PowerPoint ↓",
       async () => {
         const button =

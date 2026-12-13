@@ -6,7 +6,7 @@ import {site} from '../data/site';
     <svg viewBox="0 0 48 48" width="35" height="35" aria-hidden="true">
       {Array.from({length:9},(_,i)=><ellipse cx="24" cy="12" rx="4.3" ry="11.6" transform={'rotate('+i*40+' 24 24)'}/>)}
     </svg>
-    <span>{Astro.url.pathname==='/' ? 'New York, NY' : site.name}</span>
+    <span>{site.name}</span>
   </a>
   <nav aria-label="Main">
     <a href="/#about" data-nav="about">About me</a>

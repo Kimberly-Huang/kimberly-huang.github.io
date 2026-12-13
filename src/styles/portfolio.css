@@ -17,7 +17,8 @@
     sans-serif;
   color: var(--ink);
   background: var(--paper);
-  scroll-padding-top: 24px;
+  scroll-padding-top: 86px;
+  scroll-padding-bottom: 90px;
 }
 body {
   width: min(1120px, 89%);
@@ -82,7 +83,7 @@ textarea:focus-visible {
 }
 .skip-link:focus {
   top: 0;
-  z-index: 2;
+  z-index: 5;
 }
 .mast,
 .mark,
@@ -100,7 +101,12 @@ summary {
   gap: 16px;
 }
 .mast {
-  height: 88px;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+  box-shadow: 0 -10px 0 10px var(--paper);
+  height: 68px;
   font-size: 16px;
   border-bottom: 1px solid var(--line);
   font-weight: 500;
@@ -129,7 +135,7 @@ nav [data-active],
   color: var(--rust);
 }
 #about {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 0;
   margin-bottom: clamp(42px, 4.2vw, 64px);
 }
 .hero {
@@ -139,6 +145,86 @@ nav [data-active],
   justify-content: space-between;
   gap: 6%;
   padding: clamp(38px, 4vw, 62px) 4% clamp(26px, 3vw, 44px) 0;
+}
+.history summary span {
+  font-size: 15px;
+  text-align: right;
+}
+.keepsake {
+  align-self: start;
+  margin-top: 8px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.puzzle {
+  margin: 16px auto 0;
+  border: 0;
+  font-size: 15px;
+}
+.hero .puzzle p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.puzzle > summary {
+  gap: 12px;
+  justify-content: center;
+}
+.puzzle summary:after {
+  color: var(--rust);
+}
+.puzzle details summary {
+  padding-block: 9px;
+}
+.puzzle details p {
+  font-family: var(--book);
+  letter-spacing: 0.03em;
+}
+.puzzle .hand {
+  display: flex;
+  margin: 0 4px 0 0;
+}
+.hand b {
+  display: grid;
+  place-items: center;
+  background: white;
+  box-shadow: 0 1px 2px #0001;
+  border: 1px solid #d7d3cc;
+  width: 23px;
+  height: 30px;
+  font: bold 16px var(--book);
+  margin-left: -3px;
+  transform: rotate(-9deg);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.hand b:nth-child(even) {
+  color: var(--rust);
+  transform: rotate(6deg);
+}
+.hand b:nth-child(3) {
+  transform: rotate(-3deg);
+}
+.case-links {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  color: var(--rust);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.decision .case-links {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  row-gap: 0;
+}
+.decision .case-links p {
+  margin-bottom: 0;
 }
 .hero h1 {
   font-size: clamp(46px, 5.7vw, 74px);
@@ -163,8 +249,8 @@ nav [data-active],
   color: var(--ink);
 }
 .inline-link {
-  color:var(--rust);
-  text-decoration:underline;
+  color: var(--rust);
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 .hero .social {
@@ -211,6 +297,7 @@ nav [data-active],
   font-weight: 500;
 }
 .portrait {
+  overflow: hidden;
   flex: none;
   width: 100%;
   aspect-ratio: 0.88;
@@ -370,7 +457,7 @@ summary:after {
   content: "+";
   font-size: 20px;
 }
-details[open] summary:after {
+details[open] > summary:after {
   content: "−";
 }
 details {
@@ -508,6 +595,9 @@ figcaption {
   overflow: clip;
 }
 .project .commands {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   background: #fff;
   padding-block: 12px;
 }
@@ -621,6 +711,74 @@ figcaption {
 }
 .workspace .preview .report-chart {
   margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 6px;
+}
+.report-chart div {
+  display: grid;
+  text-align: center;
+  gap: 4px;
+  font-size: 14px;
+}
+.report-chart i {
+  background: var(--theme);
+  width: 58%;
+  margin: auto;
+  border-radius: 3px 3px 0 0;
+}
+.report-chart span {
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.slidecard:first-of-type,
+.panelhead + .slidecard {
+  background: var(--wash);
+  color: #142e43;
+}
+.reconcile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.reconcile > div {
+  background: white;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.reconcile .stat {
+  margin-top: 5px;
+}
+.choices > * {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 1.4fr;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  gap: 5px;
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 15px;
+}
+.choices > div {
+  font-size: 14px;
+  color: var(--sub);
+  padding-block: 6px;
+}
+.choices > * > :first-child {
+  text-align: left;
+}
+.choices button[aria-pressed="true"] {
+  color: var(--theme);
+  background: var(--wash);
+  border-color: currentColor;
+}
+@media (max-width: 460px), (min-width: 801px) and (max-width: 1120px) {
+  .report-chart span {
+    min-height: 3.4em;
+  }
 }
 .workspace .queue {
   display: block;
@@ -772,7 +930,7 @@ button,
     transform 0.16s var(--ease),
     background 0.16s;
 }
-button:active:not(:disabled),
+button:active:not(:disabled):not(:focus-visible),
 .primary:active {
   transform: scale(0.97);
 }
@@ -973,6 +1131,25 @@ blockquote {
 .slidecard h3 {
   margin-top: 9px;
 }
+.peek {
+  display: none;
+}
+@media (max-width: 800px) {
+  .peek {
+    display: block;
+    color: var(--theme);
+    border-color: transparent;
+  }
+}
+@media (max-height: 480px) {
+  .project .commands,
+  .mast {
+    position: static;
+  }
+  :root {
+    scroll-padding-bottom: 8px;
+  }
+}
 .commands {
   border-top: 1px solid var(--line);
 }
@@ -1021,6 +1198,15 @@ blockquote {
   .art:hover span {
     transform: translate(2px, -2px);
   }
+  .puzzle summary:hover .hand b:first-child {
+    transform: translateX(-3px) rotate(-16deg);
+  }
+  .puzzle summary:hover .hand b:last-child {
+    transform: translateX(3px) rotate(12deg);
+  }
+  .hand b {
+    transition: transform 180ms var(--ease);
+  }
   button:hover:not(:disabled),
   .primary:hover {
     filter: brightness(0.94);
@@ -1033,7 +1219,8 @@ blockquote {
   }
 
   .gallery .social {
-    gap: 16px;
+    gap: 4px 12px;
+    font-size: 15px;
   }
   .caption {
     min-height: 3.1em;
@@ -1073,8 +1260,19 @@ blockquote {
     gap: 22px;
   }
   .hero {
-    grid-template-columns: 1fr 25%;
+    grid-template-columns: 1fr 30%;
     align-items: start;
+  }
+  .puzzle > summary {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .history summary {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .history summary span {
+    font-size: 14px;
   }
   .portrait {
     margin-top: 22px;
@@ -1094,7 +1292,7 @@ blockquote {
     display: none;
   }
   .mast {
-    height: 74px;
+    height: 60px;
   }
   .split {
     padding-top: 38px;
@@ -1107,7 +1305,7 @@ blockquote {
 @media (max-width: 620px) {
   :root {
     font-size: 16px;
-    scroll-padding-top: 10px;
+    scroll-padding-top: 70px;
   }
   .hero {
     display: block;
@@ -1118,7 +1316,7 @@ blockquote {
     font-size: clamp(42px, 11.3vw, 60px);
     line-height: 1.03;
   }
-  .hero em {
+  .hero h1 em {
     display: block;
   }
   .hero .lead {
@@ -1135,6 +1333,18 @@ blockquote {
   }
   .history + .history {
     border-top: 0;
+  }
+  .puzzle {
+    margin: 0;
+    max-width: 100%;
+  }
+  .puzzle > summary {
+    justify-content: start;
+    gap: 12px;
+    padding-block: 7px;
+  }
+  .puzzle .hand {
+    margin-left: 4px;
   }
   .portrait {
     margin: 0;
@@ -1253,6 +1463,9 @@ blockquote {
     font-size: 14px;
   }
 
+  .commands button {
+    padding-inline: 6px;
+  }
   .commands button.primary {
     font-size: 14px;
     padding-inline: 8px;
@@ -1260,9 +1473,9 @@ blockquote {
 }
 @media (max-width: 350px) {
   .hero .social {
-    display:grid;
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    row-gap:0;
+    row-gap: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

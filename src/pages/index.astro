@@ -20,10 +20,10 @@ const labs = [
       <div class="hero">
         <div class="intro">
           <h1>Kimberly <em>Huang</em></h1>
-          <p class="lead">I build AI products in New York, where I’m finishing my master’s in Applied Analytics at Columbia University.</p>
-          <p>I came to product work by way of finance in Scotland and growth analytics at Temu in Shenzhen. I still love a good experiment, especially when I can build the prototype myself and see where someone takes it.</p>
-          <p>Lately, I keep coming back to one question: <em>When should AI do the work for us, and when should it help us think for ourselves?</em></p>
-          <p>I also have a soft spot for number puzzles. <a class="inline-link" href="https://kimberly-huang.github.io/24points-game/" hreflang="zh">Care for a round of 24? ↗</a></p>
+          <p class="lead">I design and build AI products in New York.</p>
+          <p>I studied finance in Scotland, then ran growth experiments at Temu in Shenzhen. My job was to find out which offer worked better. I kept wanting to go back a step: <em>what should we build in the first place?</em></p>
+          <p>At <a class="inline-link" href="/work/ai-document-platform">Deutsche Windtechnik</a>, I built a tool so wind farm teams could skip rebuilding charts by hand. In <a class="inline-link" href="/work/lablens">LabLens</a>, I designed an AI tutor to wait for a student’s prediction before revealing the result. My favorite part of this work is figuring out what’s worth doing yourself.</p>
+          <p>I’m finishing my master’s in Applied Analytics at Columbia University.</p>
           <div class="social">
             <a href={'mailto:'+site.email}>Email me ↗</a>
             <a href={site.linkedin}>LinkedIn ↗</a>
@@ -31,33 +31,41 @@ const labs = [
             <a href={site.resume} download>CV ↓</a>
           </div>
         </div>
-        <figure class="portrait">
-          <img src="/images/kimberly-portrait-1400.jpg" width="1050" height="1400" fetchpriority="high" alt="Kimberly Huang at Columbia University"/>
-        </figure>
+        <aside class="keepsake">
+          <figure class="portrait">
+            <img src="/images/kimberly-portrait-1400.jpg" width="1050" height="1400" fetchpriority="high" alt="Kimberly Huang at Columbia University"/>
+          </figure>
+          <details class="puzzle">
+            <summary><span class="hand" aria-hidden="true">{["3","3","8","8"].map(n=><b>{n}</b>)}</span>Can you make 24?<span class="sr-only"> With 3, 3, 8 and 8</span></summary>
+            <p>I have a soft spot for number puzzles. Use each card once with +, −, × or ÷.</p>
+            <details><summary>See my solution</summary><p>8 ÷ (3 − 8 ÷ 3) = 24</p></details>
+            <a class="inline-link" href="https://kimberly-huang.github.io/24points-game/" hreflang="zh">Play my version (中文) ↗</a>
+          </details>
+        </aside>
       </div>
       <div class="background">
-        <details class="history" id="experience"><summary>Experience</summary>
-          <p><strong>Deutsche Windtechnik</strong><br/>AI &amp; Data Engineer Intern · Houston · Jun–Sep 2026</p><p>I built a document editor, linked reused images to their original turbine repair reports and kept receivables calculations in tested code. The pipeline processed all 171 reports without a read error.</p>
+        <details class="history" id="experience"><summary>Experience<span>Deutsche Windtechnik · Temu</span></summary>
+          <p><strong>Deutsche Windtechnik</strong><br/>AI &amp; Data Engineer Intern · Houston · Jun–Sep 2026</p><p>I built an AI editor for Office documents and a way to trace reused photos back to the original turbine repair reports. The pipeline read all 171 reports without a read error.</p>
           <p><strong>Temu / PDD Holdings</strong><br/>Data Analyst, Growth &amp; Operations · Shenzhen · Jun 2024–Jul 2025</p><p>I tested offers and banner designs against controls, analyzed margin changes and automated reporting across 20 regions with SQL and Power BI, reducing manual effort by 40%.</p>
         </details>
-        <details class="history" id="education"><summary>Education</summary><p><strong>Columbia University</strong><br/>MS in Applied Analytics · GPA 4.0 · Expected Dec 2026</p>
+        <details class="history" id="education"><summary>Education<span>Columbia · Dundee</span></summary><p><strong>Columbia University</strong><br/>MS in Applied Analytics · GPA 4.0 · Expected Dec 2026</p>
         <p><strong>University of Dundee</strong><br/>BSc in Applied Finance · Top 1% · ACCA certified · 2024</p></details>
       </div>
     </section>
     <section id="work" class="block">
-      <div class="sectionline"><h2>Selected work</h2><span>Interactive projects &nbsp; / &nbsp; 2026</span></div>
+      <div class="sectionline"><h2>Selected work</h2><span>2026 &nbsp; / &nbsp; Demos &amp; case studies</span></div>
       <div class="gallery">{stories.map((story,i)=><article>
         <a class="art" href={'/work/'+story.slug+'#demo'} aria-label={'Open '+story.title+' demo'}><Cover index={i}/><span aria-hidden="true">↗</span></a>
         <p class="caption">{story.company} · {story.category}</p>
-        <h3><a href={'/work/'+story.slug+'#demo'}>{story.title}</a></h3>
+        <h3>{story.title}</h3>
         <p>{story.card}</p>
-        <div class="social"><a href={'/work/'+story.slug+'#demo'} aria-label={`Try ${story.title} demo`}>Try demo →</a><a href={'/work/'+story.slug+'#story'} aria-label={'Read the '+story.title+' story'}>Read story</a></div>
+        <div class="social"><a href={'/work/'+story.slug+'#demo'}>{story.invitation} →</a><a href={'/work/'+story.slug+'#story'} aria-label={'Read the '+story.title+' story'}>Read story</a></div>
       </article>)}</div>
     </section>
     <section class="block split" id="projects">
-      <div><h2>Lab</h2><p>A place for small experiments, from teaching a physics concept to making sense of a browser full of tabs.</p></div>
+      <div><h2>Lab</h2><p>Some of my projects start with a question I can’t shake. Others start with too many open tabs.</p></div>
       <div>
-        <a class="labrow" href="https://kimberly-huang.github.io/24points-game/"><h3>Make 24 <span lang="zh">· 24 点</span></h3><span>Play ↗</span><p>Can you make 24 using 3, 3, 8 and 8 exactly once? I built a browser version of the card game. The controls are in Chinese.</p></a>
+        <a class="labrow" href="https://kimberly-huang.github.io/24points-game/"><h3>Make 24 <span lang="zh">· 24 点</span></h3><span>Play ↗</span><p>Four cards, four arithmetic operations, one target. I built a browser version of this number puzzle with Chinese controls.</p></a>
         {labs.map(([name,description,url,link])=><a class="labrow" href={url}><h3>{name}</h3><span>{link}</span><p>{description}</p></a>)}
       </div>
     </section>
